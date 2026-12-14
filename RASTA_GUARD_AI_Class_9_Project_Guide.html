@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>RASTA GUARD AI – Understanding the Technology Behind the App</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @top-left {
+      content: "RASTA GUARD AI – Suraksha Kavach (Class 9 Guide)";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #687785;
+      border-bottom: 0.5pt solid #E2E8ED;
+      padding-bottom: 3pt;
+    }
+    @top-right {
+      content: "Project & Technology Handbook";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #087F8C;
+      font-weight: 600;
+      border-bottom: 0.5pt solid #E2E8ED;
+      padding-bottom: 3pt;
+    }
+    @bottom-left {
+      content: "Educational Reference • Verified Against App Source Code";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8pt;
+      color: #687785;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #172B3A;
+    }
+  }
+
+  @page :first {
+    margin: 14mm 16mm 14mm 16mm;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.56;
+    color: #172B3A;
+    background: #FFFFFF;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Cover Page */
+  .cover-page {
+    min-height: 264mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    background: #F4F6F8;
+    border: 1px solid #E2E8ED;
+    border-radius: 12px;
+    padding: 26mm 18mm 18mm 18mm;
+    page-break-after: always;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: #E5F3F4;
+    color: #087F8C;
+    font-weight: 700;
+    font-size: 9.5pt;
+    letter-spacing: 0.8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-size: 27pt;
+    line-height: 1.18;
+    font-weight: 800;
+    color: #172B3A;
+    margin: 18px 0 12px 0;
+  }
+  .cover-subtitle {
+    font-size: 13.5pt;
+    line-height: 1.45;
+    color: #087F8C;
+    font-weight: 600;
+    margin: 0 0 22px 0;
+  }
+  .cover-desc {
+    font-size: 10.8pt;
+    color: #425466;
+    background: #FFFFFF;
+    border-left: 4px solid #087F8C;
+    padding: 14px 16px;
+    border-radius: 8px;
+  }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .cover-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8ED;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .cover-box-label {
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #087F8C;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .cover-box-val {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #172B3A;
+  }
+  .cover-footer {
+    border-top: 1px solid #E2E8ED;
+    padding-top: 12px;
+    font-size: 9.2pt;
+    color: #687785;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* Headings & Chapters */
+  .chapter-break {
+    page-break-before: always;
+  }
+  .chapter-tag {
+    display: inline-block;
+    background: #E5F3F4;
+    color: #087F8C;
+    font-weight: 700;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 18pt;
+    color: #172B3A;
+    margin: 4px 0 10px 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #087F8C;
+    break-after: avoid;
+  }
+  h2 {
+    font-size: 13pt;
+    color: #087F8C;
+    margin: 16px 0 6px 0;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #172B3A;
+    margin: 12px 0 4px 0;
+    break-after: avoid;
+  }
+  p {
+    margin: 0 0 8px 0;
+  }
+  ul, ol {
+    margin: 4px 0 10px 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.2pt;
+    background: #F4F6F8;
+    color: #087F8C;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  /* Callouts & Concept Cards */
+  .card {
+    background: #F4F6F8;
+    border: 1px solid #E2E8ED;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 6px 0 12px 0;
+    break-inside: avoid;
+  }
+  .concept-pill {
+    background: #FFFFFF;
+    border: 1px solid #E2E8ED;
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .concept-pill strong {
+    display: block;
+    font-size: 9pt;
+    color: #087F8C;
+    margin-bottom: 3px;
+  }
+  .callout-teal {
+    background: #E5F3F4;
+    border-left: 4px solid #087F8C;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+  .callout-warn {
+    background: #FFF1E6;
+    border-left: 4px solid #B85C00;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+  .callout-danger {
+    background: #FDECEC;
+    border-left: 4px solid #C62828;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+  .callout-success {
+    background: #E7F5EC;
+    border-left: 4px solid #16834A;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
+  th {
+    background: #087F8C;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 7px 9px;
+    font-weight: 600;
+  }
+  td {
+    border: 1px solid #E2E8ED;
+    padding: 6px 9px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background: #F4F6F8;
+  }
+
+  /* Figures & Screenshots */
+  .figure-box {
+    background: #F4F6F8;
+    border: 1px solid #E2E8ED;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .figure-box svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .figure-caption {
+    font-size: 9.2pt;
+    color: #425466;
+    margin-top: 8px;
+    text-align: left;
+    background: #FFFFFF;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #E2E8ED;
+  }
+  .screenshot-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: #F4F6F8;
+    border: 1px solid #E2E8ED;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+  .screenshot-img {
+    width: 175px;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    flex-shrink: 0;
+  }
+  .screenshot-notes {
+    flex: 1;
+    font-size: 9.8pt;
+  }
+
+  /* TOC */
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 10px;
+    border-bottom: 1px dashed #E2E8ED;
+    font-size: 10.2pt;
+  }
+  .toc-item strong {
+    color: #087F8C;
+  }
+
+  /* Viva & Glossary */
+  .qa-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8ED;
+    border-left: 3.5px solid #087F8C;
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
+    break-inside: avoid;
+  }
+  .qa-q {
+    font-weight: 700;
+    color: #172B3A;
+    margin-bottom: 4px;
+  }
+  .qa-a {
+    color: #425466;
+    font-size: 9.8pt;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .badge-real { background: #E7F5EC; color: #16834A; }
+  .badge-demo { background: #FFF1E6; color: #B85C00; }
+  .badge-future { background: #E5F3F4; color: #087F8C; }
+  .script-box {
+    background: #F4F6F8;
+    border: 1px solid #E2E8ED;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 8px 0 12px 0;
+    font-style: italic;
+    color: #172B3A;
+    break-inside: avoid;
+  }
+  .glossary-item {
+    border-bottom: 1px solid #E2E8ED;
+    padding: 6px 0;
+    break-inside: avoid;
+  }
+  .glossary-term {
+    font-weight: 700;
+    color: #087F8C;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover-page">
+  <div>
+    <span class="cover-badge">Student Learning &amp; Presentation Handbook</span>
+    <div class="cover-title">RASTA GUARD AI – Understanding the Technology Behind the App</div>
+    <div class="cover-subtitle">A Beginner-Friendly Project Guide and Presentation Handbook for Class 9 Students</div>
+    <div class="cover-desc">
+      <strong>About This Guide:</strong> This handbook explains every feature, screen, and technology inside
+      <strong>RASTA GUARD AI – Suraksha Kavach (Version 2.0.0)</strong> in clear, everyday English. You do not need any background in programming, Artificial Intelligence, Android apps, or digital maps. Every technical claim in this book is verified directly from the actual application source code and configuration files.
+    </div>
+
+    <div class="cover-grid">
+      <div class="cover-box">
+        <div class="cover-box-label">Application Identity</div>
+        <div class="cover-box-val">RASTA GUARD AI – Suraksha Kavach (Android App)</div>
+      </div>
+      <div class="cover-box">
+        <div class="cover-box-label">Core Purpose</div>
+        <div class="cover-box-val">Offline AI Road Pothole Detection, Mapping &amp; Driver Proximity Alerts</div>
+      </div>
+      <div class="cover-box">
+        <div class="cover-box-label">AI &amp; Offline Map Engine</div>
+        <div class="cover-box-val">YOLO11n (LiteRT) + Mapsforge Offline OpenStreetMap (NH52 Corridor)</div>
+      </div>
+      <div class="cover-box">
+        <div class="cover-box-label">Target Audience</div>
+        <div class="cover-box-val">Class 9 Student Presenters, Science Fair Exhibitors &amp; Evaluators</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="callout-teal" style="margin-bottom: 14px;">
+      <strong>How to Read the Status Labels Used in This Book:</strong><br/>
+      <span class="badge badge-real">Implemented</span> Actually working in the current Android app.<br/>
+      <span class="badge badge-demo">Simulated / Demo</span> Uses pre-recorded test route coordinates (<code>NH52 Demo Mode</code>) for safe indoor presentation.<br/>
+      <span class="badge badge-future">Planned Idea</span> Future improvement idea — <em>not</em> built into the current version.
+    </div>
+    <div class="cover-footer">
+      <span>Project Location: <code>C:\Users\vinay\Downloads\app</code></span>
+      <span>App Version: 2.0.0 (Build 2)</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="chapter-break">
+  <span class="chapter-tag">Navigation</span>
+  <h1>Table of Contents</h1>
+  <p>Use this guide chapter by chapter to understand both <em>what</em> RASTA GUARD AI does and <em>how</em> every technology works inside your smartphone.</p>
+  <ul class="toc-list">
+    <li class="toc-item"><span><strong>Chapter 1</strong> — Introduction to the Project &amp; Block Diagram</span><span>Problem, Objectives &amp; Overview</span></li>
+    <li class="toc-item"><span><strong>Chapter 2</strong> — Understanding the Application (All 6 Screens + Real Screenshots)</span><span>Home, Scanner, Map, Reports, PWD, Settings</span></li>
+    <li class="toc-item"><span><strong>Chapter 3</strong> — Artificial Intelligence &amp; Object Detection</span><span>AI, ML, Deep Learning, YOLO11n &amp; Inference</span></li>
+    <li class="toc-item"><span><strong>Chapter 4</strong> — Android App Technology</span><span>Android, Kotlin, Jetpack Compose, CameraX, ViewModel</span></li>
+    <li class="toc-item"><span><strong>Chapter 5</strong> — GPS &amp; Location Technology</span><span>Satellites, Coordinates, Fused Location &amp; Demo Isolation</span></li>
+    <li class="toc-item"><span><strong>Chapter 6</strong> — Digital Maps &amp; Offline Map Technology</span><span>OpenStreetMap, Mapsforge, Vector Maps &amp; Attribution</span></li>
+    <li class="toc-item"><span><strong>Chapter 7</strong> — Database &amp; Report Management</span><span>Database, SQLite, Room &amp; Offline Storage</span></li>
+    <li class="toc-item"><span><strong>Chapter 8</strong> — How the Complete System Works End to End</span><span>Step-by-Step Journey &amp; Master Flowchart</span></li>
+    <li class="toc-item"><span><strong>Chapter 9</strong> — NH52 Demo Mode (Road Simulation Explained)</span><span>Real Road Coordinates, Interpolation &amp; Haversine Alerts</span></li>
+    <li class="toc-item"><span><strong>Chapter 10</strong> — Alerts &amp; Safety Features</span><span>Proximity Thresholds, TTS, Vibration &amp; Colour Codes</span></li>
+    <li class="toc-item"><span><strong>Chapter 11</strong> — Technical Architecture</span><span>How All Software Layers Work Together</span></li>
+    <li class="toc-item"><span><strong>Chapter 12</strong> — Limitations &amp; Future Improvements</span><span>Honest Boundaries &amp; Upcoming Ideas</span></li>
+    <li class="toc-item"><span><strong>Chapter 13</strong> — How to Present the Project</span><span>30s, 2m, 5m &amp; Live Demo Speaking Scripts</span></li>
+    <li class="toc-item"><span><strong>Chapter 14</strong> — Viva Questions &amp; Answers (42 Practice Q&amp;As)</span><span>Basic, AI, Android, Maps, Database &amp; Demo</span></li>
+    <li class="toc-item"><span><strong>Chapter 15</strong> — Complete Technical Glossary (38 Terms)</span><span>Student-Friendly Definitions</span></li>
+    <li class="toc-item"><span><strong>Appendix</strong> — Honesty Guide &amp; 1-Page Quick Revision</span><span>Final Exam &amp; Fair Readiness</span></li>
+  </ul>
+
+  <div class="callout-success">
+    <strong>Learning Pattern Used Throughout This Book:</strong><br/>
+    Whenever a major technical topic appears, we explain it using four simple questions:<br/>
+    <strong>1. What is it?</strong> &nbsp;|&nbsp; <strong>2. Why do we need it?</strong> &nbsp;|&nbsp; <strong>3. How does our app use it?</strong> &nbsp;|&nbsp; <strong>4. Simple real-life example.</strong>
+  </div>
+</div>
+
+<!-- CHAPTER 1 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 1</span>
+  <h1>Introduction to the Project</h1>
+
+  <h2>1.1 What is RASTA GUARD AI?</h2>
+  <p>
+    <strong>RASTA GUARD AI – Suraksha Kavach</strong> (meaning <em>“Road Guard – Safety Shield”</em>) is an Android smartphone application built to help spot damaged road surfaces—specifically <strong>potholes</strong> (deep broken holes in a road) and <strong>sewage manholes</strong> (utility covers that can be open, sunken, or uneven)—and warn drivers before they reach them.
+  </p>
+  <p>
+    Instead of requiring expensive sensors fixed onto a car, RASTA GUARD AI turns an ordinary Android phone into an intelligent road-scanning assistant. It uses the phone’s camera, an offline Artificial Intelligence (AI) brain, Global Positioning System (GPS) satellites, offline road maps, and voice/vibration warnings.
+  </p>
+
+  <h2>1.2 What Real-World Problem Does It Solve?</h2>
+  <p>
+    Millions of kilometres of city streets and highways across India suffer from wear and tear caused by rain, heavy trucks, water leaks, and delayed repairs. Two big problems make road damage hard to fix quickly:
+  </p>
+  <ul>
+    <li><strong>Drivers get surprised too late:</strong> At night, during rain, or behind another vehicle, a driver often sees a deep pothole only a couple of metres away, leaving no safe time to brake or steer cleanly.</li>
+    <li><strong>Authorities lack exact location proof:</strong> When citizens try to report a broken road, complaints often miss exact GPS coordinates (exact latitude and longitude numbers) or clear photos, making it harder for repair teams to locate the exact spot.</li>
+  </ul>
+
+  <h2>1.3 Why Are Potholes and Damaged Roads Dangerous?</h2>
+  <ul>
+    <li><strong>Sudden loss of balance:</strong> Two-wheelers (scooters and motorcycles) can skid or flip if a wheel hits an unseen deep pothole.</li>
+    <li><strong>Emergency swerving:</strong> Cars and buses swerving suddenly to avoid a pothole can collide with vehicles in the next lane.</li>
+    <li><strong>Vehicle damage &amp; traffic jams:</strong> Tires burst, wheel rims bend, and traffic slows down around damaged stretches, wasting fuel and time.</li>
+  </ul>
+
+  <h2>1.4 How Can Technology Help Improve Road Safety?</h2>
+  <p>
+    Modern smartphones already pack a camera, a fast processor chip, a GPS receiver, a speaker, and a vibration motor. By combining these parts intelligently:
+  </p>
+  <ol>
+    <li><strong>Computer Vision (teaching computers to understand pictures)</strong> automatically checks camera frames to highlight road potholes.</li>
+    <li><strong>GPS geotagging</strong> records the exact spot on Earth where the pothole was found.</li>
+    <li><strong>Offline storage &amp; offline maps</strong> allow the app to keep working even on rural highways with zero mobile internet.</li>
+    <li><strong>Voice and vibration alerts</strong> notify the driver ahead of time without forcing them to stare at the phone screen.</li>
+  </ol>
+
+  <h2>1.5 Verified Project Objectives <span class="badge badge-real">Implemented</span></h2>
+  <ul>
+    <li>Run genuine, on-device AI pothole and manhole detection on both live camera video and saved gallery images.</li>
+    <li>Save detected hazard reports offline on the device along with thumbnails, severity, confidence score, and GPS location.</li>
+    <li>Render real geographical roads completely offline using OpenStreetMap vector data covering the NH52 corridor (Ramganj Mandi → Morak → Dara → Ravtha → Kota).</li>
+    <li>Compute real geographical distance to nearby pending hazards and warn drivers via screen alerts, spoken voice, and vibration.</li>
+    <li>Provide a safe, deterministic <strong>NH52 Demo Mode</strong> <span class="badge badge-demo">Simulated</span> so the distance warning system can be demonstrated indoors without driving on a real highway.</li>
+    <li>Help citizens copy GPS evidence and open the official Public Works Department (PWD) / government grievance portal URL (<code>https://pgportal.gov.in/</code>) manually.</li>
+  </ul>
+
+  <h2>1.6 Who Can Benefit from This Application?</h2>
+  <ul>
+    <li><strong>Daily commuters &amp; two-wheeler riders:</strong> Receive spoken warnings when approaching previously recorded road hazards.</li>
+    <li><strong>Highway travellers:</strong> Use offline maps and alerts even in low-network rural stretches.</li>
+    <li><strong>Civic-minded citizens:</strong> Capture photo + GPS evidence of road damage and share it cleanly with local authorities.</li>
+    <li><strong>Local municipal/road engineers (concept):</strong> Saved geotagged reports help identify exact spots needing repair and track Pending vs Repaired counts.</li>
+  </ul>
+
+  <h2>1.7 Complete Working Block Diagram</h2>
+  <div class="figure-box">
+    <svg viewBox="0 0 780 210" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="780" height="210" fill="#FFFFFF" rx="8"/>
+      <!-- Boxes -->
+      <rect x="18" y="60" width="112" height="82" rx="10" fill="#E5F3F4" stroke="#087F8C" stroke-width="1.5"/>
+      <text x="74" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#172B3A">1. Phone Camera</text>
+      <text x="74" y="106" text-anchor="middle" font-size="9.5" fill="#425466">Live video or</text>
+      <text x="74" y="120" text-anchor="middle" font-size="9.5" fill="#425466">Gallery photo</text>
+
+      <line x1="130" y1="101" x2="156" y2="101" stroke="#087F8C" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="158" y="60" width="120" height="82" rx="10" fill="#FFF1E6" stroke="#B85C00" stroke-width="1.5"/>
+      <text x="218" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#172B3A">2. AI Brain</text>
+      <text x="218" y="106" text-anchor="middle" font-size="9.5" fill="#425466">YOLO11n spots</text>
+      <text x="218" y="120" text-anchor="middle" font-size="9.5" fill="#425466">Pothole / Manhole</text>
+
+      <line x1="278" y1="101" x2="304" y2="101" stroke="#087F8C" stroke-width="2"/>
+
+      <rect x="306" y="60" width="118" height="82" rx="10" fill="#E5F3F4" stroke="#087F8C" stroke-width="1.5"/>
+      <text x="365" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#172B3A">3. GPS Tagging</text>
+      <text x="365" y="106" text-anchor="middle" font-size="9.5" fill="#425466">Attaches exact</text>
+      <text x="365" y="120" text-anchor="middle" font-size="9.5" fill="#425466">Latitude &amp; Longitude</text>
+
+      <line x1="424" y1="101" x2="450" y2="101" stroke="#087F8C" stroke-width="2"/>
+
+      <rect x="452" y="60" width="124" height="82" rx="10" fill="#E7F5EC" stroke="#16834A" stroke-width="1.5"/>
+      <text x="514" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#172B3A">4. Local Storage</text>
+      <text x="514" y="106" text-anchor="middle" font-size="9.5" fill="#425466">Saved offline in</text>
+      <text x="514" y="120" text-anchor="middle" font-size="9.5" fill="#425466">Room SQLite DB</text>
+
+      <line x1="576" y1="101" x2="602" y2="101" stroke="#087F8C" stroke-width="2"/>
+
+      <rect x="604" y="24" width="158" height="68" rx="10" fill="#FDECEC" stroke="#C62828" stroke-width="1.5"/>
+      <text x="683" y="49" text-anchor="middle" font-size="11" font-weight="bold" fill="#C62828">5A. Map &amp; Warnings</text>
+      <text x="683" y="66" text-anchor="middle" font-size="9.5" fill="#425466">Offline NH52 map + Voice</text>
+      <text x="683" y="79" text-anchor="middle" font-size="9.5" fill="#425466">&amp; Vibration alerts</text>
+
+      <line x1="576" y1="101" x2="602" y2="148" stroke="#087F8C" stroke-width="2"/>
+
+      <rect x="604" y="114" width="158" height="68" rx="10" fill="#FFFFFF" stroke="#087F8C" stroke-width="1.5"/>
+      <text x="683" y="139" text-anchor="middle" font-size="11" font-weight="bold" fill="#087F8C">5B. Citizen Reporting</text>
+      <text x="683" y="156" text-anchor="middle" font-size="9.5" fill="#425466">Copy GPS proof &amp; open</text>
+      <text x="683" y="169" text-anchor="middle" font-size="9.5" fill="#425466">Official PWD Portal</text>
+
+      <!-- Arrowheads -->
+      <polygon points="158,101 150,96 150,106" fill="#087F8C"/>
+      <polygon points="306,101 298,96 298,106" fill="#087F8C"/>
+      <polygon points="452,101 444,96 444,106" fill="#087F8C"/>
+      <polygon points="604,58 596,53 596,63" fill="#087F8C"/>
+      <polygon points="604,148 596,143 596,153" fill="#087F8C"/>
+    </svg>
+    <div class="figure-caption">
+      <strong>Figure 1.1 — Complete Working Block Diagram:</strong> Road photos enter from the phone camera (Block 1), pass through the offline YOLO11n AI model (Block 2), receive GPS location tags (Block 3), and are saved in the phone’s offline database (Block 4). From there, hazards appear on the Offline Map and trigger proximity voice/vibration warnings (5A) or let citizens copy proof for the PWD portal (5B).
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER 2 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 2</span>
+  <h1>Understanding the Application</h1>
+  <p>
+    RASTA GUARD AI uses a clean, bright <strong>Light Civic-Tech theme</strong> inspired by navigation and government infrastructure apps: a soft light-grey background (<code>#F4F6F8</code>), crisp white information cards (<code>#FFFFFF</code>), dark slate text (<code>#172B3A</code>), and a calm teal accent (<code>#087F8C</code>) for main buttons. It has six screens connected by a bottom navigation bar (<strong>Home, Scanner, Map, Reports, PWD</strong>) plus a <strong>Settings</strong> gear icon in the top-right corner.
+  </p>
+
+  <h2>2.1 Home Dashboard (<code>HomeScreen</code>)</h2>
+  <div class="screenshot-row">
+    <img class="screenshot-img" src="testing/final_screenshots/01_home_light.png" alt="Home Dashboard Light UI Screenshot" />
+    <div class="screenshot-notes">
+      <p><strong>1. What the screen displays:</strong> The top monitoring status pill (e.g., <em>Monitoring Active</em>, <em>GPS Permission Needed</em>, or <em>NH52 Demo Active</em>), the current alert distance badge (default <code>50m Alert</code>), live GPS coordinates, primary action buttons, three telemetry numbers (<strong>Total Detected, Pending, Repaired</strong>), Nearby Hazard Status, Citizen Safety Points (1 point per saved report), and Recent Reports.</p>
+      <p><strong>2. What the user can do:</strong> Grant location permission if missing, tap <strong>Start AI Scan</strong>, tap <strong>Open Smart Map</strong>, or tap any recent report to jump directly to Reports.</p>
+      <p><strong>3. Internal behaviour:</strong> <code>HomeViewModel</code> listens continuously to three live data streams: GPS coordinates from <code>HazardMonitorCoordinator</code>, report counts from the offline Room database, and settings from <code>SettingsDataStore</code>. Whenever a new report is saved or repaired, all numbers update automatically.</p>
+      <p><strong>4. Why it is useful:</strong> Gives the user an immediate, clutter-free summary of whether road monitoring is active and how many hazards exist.</p>
+    </div>
+  </div>
+
+  <h2>2.2 AI Scanner (<code>ScannerScreen</code>)</h2>
+  <div class="screenshot-row">
+    <img class="screenshot-img" src="testing/final_screenshots/02a_scanner_camera.png" alt="AI Scanner Live Camera Screenshot" />
+    <div class="screenshot-notes">
+      <p><strong>1. What the screen displays:</strong> A top mode switch between <strong>Live Camera</strong> and <strong>Gallery / Samples</strong>, a large viewing window showing camera video or a selected road photo, a live telemetry pill showing model speed (latency in milliseconds) and hit count, yellow bounding boxes (<code>#FACC15</code>) around detected hazards with confidence percentages, GPS coordinates, an optional road name box, and a <strong>Save</strong> button.</p>
+      <p><strong>2. What the user can do:</strong> Point the phone camera at a road, toggle the flashlight (if the phone has a flash unit), pause or resume live AI scanning, switch to <em>Gallery / Samples</em> to pick a photo from the phone or tap one of four bundled road photos (<em>Asphalt Pothole, Road Pothole, Gravel Patch, Clean Highway</em>), type an optional road name, and tap <strong>Save</strong>.</p>
+      <p><strong>3. Internal behaviour:</strong> In Live Camera mode, CameraX sends frames at ~6–7 frames per second to <code>YoloPotholeDetector</code>, which shrinks the image to <code>320×320</code> pixels, runs YOLO11n inference on the phone CPU (or optional NNAPI), and draws boxes above the confidence threshold (default <code>35%</code>). Tapping Save copies the photo to app private storage and writes a new row into Room SQLite.</p>
+      <p><strong>4. Why it is useful:</strong> Lets anyone verify AI pothole detection both in real life and indoors with test images, and saves GPS-tagged visual proof.</p>
+    </div>
+  </div>
+
+  <div class="screenshot-row">
+    <img class="screenshot-img" src="test_evidence_v2/02c_sample_asphalt.png" alt="Bundled Sample Detection Yellow Bounding Boxes Screenshot" />
+    <div class="screenshot-notes">
+      <p><strong>Visual Proof — Real Detection Boxes (Gallery Mode):</strong> When testing the bundled <em>Asphalt Pothole</em> sample photo, YOLO11n processed the image in <strong>152 ms</strong> and drew two crisp yellow bounding boxes (<strong>Pothole 91%</strong> and <strong>Pothole 77%</strong>) directly around the damaged asphalt patches. On <em>Clean Highway</em>, the same model honestly returned <strong>0 hits</strong>.</p>
+      <p><em>(Note: This specific capture was taken during v2.0 detection testing on the same device using the identical YOLO11n engine and yellow box renderer.)</em></p>
+    </div>
+  </div>
+
+  <h2>2.3 Smart Map (<code>SmartMapScreen</code>)</h2>
+  <div class="screenshot-row">
+    <img class="screenshot-img" src="testing/final_screenshots/03_smart_map_live.png" alt="Smart Map NH52 Offline Map Screenshot" />
+    <div class="screenshot-notes">
+      <p><strong>1. What the screen displays:</strong> A full-screen offline OpenStreetMap geographical vector map rendered by Mapsforge, a mode toggle (<strong>Live GPS</strong> vs <strong>NH52 Demo</strong>), floating Zoom (<code>+</code> / <code>−</code>) and Recenter buttons, a <code>© OpenStreetMap contributors</code> attribution badge, colour-coded hazard pins, a blue vehicle/GPS circle, and a bottom legend + distance summary.</p>
+      <p><strong>2. What the user can do:</strong> Zoom, pan around Ramganj Mandi, Morak, Dara, Ravtha, and Kota even in Airplane Mode, recenter on current position, tap any hazard pin to open a detail popup sheet (with image, GPS, confidence, and status toggle), or switch into <strong>NH52 Demo</strong> to Start, Pause, Resume, or Reset the simulated road drive.</p>
+      <p><strong>3. Internal behaviour:</strong> Reads <code>nh52_corridor.map</code> (1.69 MB) from internal storage without internet, converts GPS coordinates onto map tiles via <code>TileRendererLayer</code>, and keeps Live GPS + Room database pins strictly separated from the NH52 Demo road simulation.</p>
+      <p><strong>4. Why it is useful:</strong> Helps drivers visually see where hazards lie on real roads without paying for Google Maps APIs or needing mobile data.</p>
+    </div>
+  </div>
+
+  <h2>2.4 Reports Manager (<code>ReportsScreen</code>)</h2>
+  <div class="screenshot-row">
+    <img class="screenshot-img" src="testing/final_screenshots/10_reports.png" alt="Reports Manager Light UI Screenshot" />
+    <div class="screenshot-notes">
+      <p><strong>1. What the screen displays:</strong> Total, Pending, and Repaired summary counts, a live search bar, three status filter chips (<strong>All, Pending, Repaired</strong>), and clean list rows showing captured thumbnail, hazard label, confidence %, status badge (<em>Pending / Repaired / New</em>), road name, GPS coordinates, and timestamp.</p>
+      <p><strong>2. What the user can do:</strong> Type into the search box (by road, type, status, or GPS), filter by status, tap a row to open a detailed bottom sheet with the full photo, mark a hazard as <em>Repaired</em> or back to <em>Pending</em>, share formatted text proof via WhatsApp/email, or delete a report.</p>
+      <p><strong>3. Internal behaviour:</strong> <code>ReportsViewModel</code> combines the Room database’s reactive list stream with search text and filter chips. Deleting a report removes both the SQLite database row and the saved JPEG photo file from storage.</p>
+      <p><strong>4. Why it is useful:</strong> Works as an organized offline logbook of every spotted road defect.</p>
+    </div>
+  </div>
+
+  <h2>2.5 PWD Portal (<code>PwdPortalScreen</code>)</h2>
+  <div class="screenshot-row">
+    <img class="screenshot-img" src="testing/final_screenshots/11_pwd_portal.png" alt="PWD Portal Screen Screenshot" />
+    <div class="screenshot-notes">
+      <p><strong>1. What the screen displays:</strong> An <strong>Official PWD &amp; Grievance Portal</strong> launcher card, a <strong>GPS &amp; Report Evidence</strong> box containing formatted text proof from saved reports, a configurable portal URL field (default: <code>https://pgportal.gov.in/</code>), and three numbered filing instructions.</p>
+      <p><strong>2. What the user can do:</strong> Cycle through saved pending reports, tap <strong>Copy Details</strong> to copy exact GPS coordinates + AI confidence to clipboard, tap <strong>Share Proof</strong>, edit or reset the official government portal URL, and tap <strong>Open Official PWD Portal</strong>.</p>
+      <p><strong>3. Internal behaviour:</strong> Opens the external government URL using Android <em>Chrome Custom Tabs</em> (or the phone’s default web browser). Notice the app does <strong>not</strong> invent a fake government API or send automatic background complaints; the citizen reviews and submits manually.</p>
+      <p><strong>4. Why it is useful:</strong> Bridges the gap between detecting a pothole on the phone and submitting accurate location proof to real authorities.</p>
+    </div>
+  </div>
+
+  <h2>2.6 Settings (<code>SettingsScreen</code>)</h2>
+  <div class="screenshot-row">
+    <img class="screenshot-img" src="testing/final_screenshots/12_settings.png" alt="Settings Screen Light UI Screenshot" />
+    <div class="screenshot-notes">
+      <p><strong>1. What the screen displays:</strong> Eight clean, clearly titled settings groups: <em>AI Detection Settings</em>, <em>Camera Settings</em>, <em>Hazard Alert Settings</em>, <em>Map Settings</em>, <em>Offline Map Information</em>, <em>PWD Configuration</em>, <em>Appearance</em>, and <em>About Application</em>.</p>
+      <p><strong>2. What the user can do:</strong> Adjust AI confidence threshold (15%–85%), LiteRT CPU threads (1–4), experimental NNAPI acceleration, camera low-light gain, live alert radius (20–150 m), voice TTS and vibration toggles, test voice &amp; vibration, set NH52 demo speed (5–30 m/s), verify or replace the offline <code>.map</code> file, and edit the PWD URL.</p>
+      <p><strong>3. Internal behaviour:</strong> Every change saves immediately into Jetpack <strong>DataStore Preferences</strong> on the phone so choices stay remembered even after closing or restarting the app.</p>
+      <p><strong>4. Why it is useful:</strong> Allows tuning performance for budget vs flagship Android phones and adjusting warning behaviour safely.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER 3 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 3</span>
+  <h1>Artificial Intelligence &amp; Object Detection</h1>
+
+  <h2>3.1 Understanding the AI Family Tree</h2>
+  <p>Before understanding how RASTA GUARD AI sees a pothole, let us understand four connected terms—from widest to most specific—just like nesting boxes inside one another:</p>
+
+  <div class="concept-grid">
+    <div class="concept-pill">
+      <strong>1. Artificial Intelligence (AI)</strong>
+      Computer systems designed to perform tasks that normally require human intelligence, such as recognizing objects, reading speech, or making decisions.
+    </div>
+    <div class="concept-pill">
+      <strong>2. Machine Learning (ML)</strong>
+      A branch of AI where instead of writing thousands of strict <code>if-else</code> rules by hand, engineers show a computer many examples so it learns patterns automatically.
+    </div>
+    <div class="concept-pill">
+      <strong>3. Deep Learning</strong>
+      A powerful type of Machine Learning built from multi-layered mathematical networks (<em>neural networks</em>) loosely inspired by how brain cells pass signals.
+    </div>
+    <div class="concept-pill">
+      <strong>4. Computer Vision</strong>
+      The field of AI that teaches computers how to understand digital photos and videos—finding shapes, edges, textures, and objects inside pixels.
+    </div>
+  </div>
+
+  <h3>What is Object Detection?</h3>
+  <ul>
+    <li><strong>What is it?</strong> Image classification only answers <em>“Is there a cat in this photo?”</em> Object Detection does TWO jobs at once: it identifies <strong>what</strong> objects are present AND draws a rectangle around <strong>where</strong> each object is located.</li>
+    <li><strong>Why do we need it?</strong> A wide road photo might contain trees, sky, two potholes, and a manhole. We need to pinpoint the exact potholes, not just label the whole picture “bad road.”</li>
+    <li><strong>How does our app use it?</strong> Our AI model scans each road frame and returns box coordinates plus class names (<code>Pothole</code> or <code>Sewage-Manhole</code>).</li>
+    <li><strong>Simple real-life example:</strong> Imagine highlighting two misspelled words on a notebook page with a yellow highlighter instead of only writing “mistakes found” at the top of the page.</li>
+  </ul>
+
+  <h2>3.2 How Does a Computer See a Pothole in Pixels?</h2>
+  <p>
+    A computer cannot “feel” a bump. To a phone, a photograph is simply a giant grid of tiny coloured dots called <strong>pixels</strong>, where each pixel has three brightness numbers: <strong>Red, Green, and Blue (RGB)</strong>. Inside RASTA GUARD AI:
+  </p>
+  <ul>
+    <li>A smooth highway has even grey tones and straight painted lines.</li>
+    <li>A pothole usually shows jagged broken edges, sudden dark shadows inside a depression, rough gravel texture, or sunken cracks surrounded by smoother asphalt.</li>
+    <li>During <strong>training</strong> (teaching the AI model beforehand using thousands of labelled road pictures), the neural network learns thousands of tiny mathematical filters that react strongly to broken pothole textures and circular manhole rims while ignoring clean road stripes.</li>
+  </ul>
+
+  <h2>3.3 What Is YOLO and YOLO11n?</h2>
+  <p>
+    <strong>YOLO</strong> stands for <strong>“You Only Look Once.”</strong> Earlier object detectors scanned a single image hundreds of times slowly. YOLO looks at the entire image in <strong>one single pass</strong>, dividing it into a grid and predicting all boxes and object scores simultaneously—making it fast enough for live camera video on a smartphone.
+  </p>
+  <p>
+    As documented in the project file <code>MODEL_SETUP.md</code>, RASTA GUARD AI uses an exported neural network file called <code>pothole2v.tflite</code> (~<strong>10.06 MB</strong>), sourced from the <strong>Ultralytics YOLO11n</strong> (<code>tahaUgan/pothole-yolo11n</code>) architecture trained to detect two classes:
+  </p>
+  <ul>
+    <li><strong>Class 0:</strong> <code>Pothole</code></li>
+    <li><strong>Class 1:</strong> <code>Sewage-Manhole</code></li>
+  </ul>
+  <div class="callout-teal">
+    <strong>Honest Note About the Letter “n” in YOLO11n:</strong><br/>
+    In Ultralytics YOLO documentation generally, the suffix <code>n</code> stands for <em>Nano</em> (the smallest, fastest mobile-friendly model size). However, inside this project’s own <code>MODEL_SETUP.md</code> file, only <code>Ultralytics YOLO11n (DetectionModel)</code> and its <code>10.06 MB</code> file size are documented; the word “Nano” itself is <em>Not verified in the current implementation docs</em>, though its compact 10.06 MB size confirms it is a lightweight mobile model.
+  </div>
+
+  <h2>3.4 Trained AI Model, Bounding Boxes, Confidence &amp; Latency</h2>
+  <ul>
+    <li><strong>Trained AI Model (<code>pothole2v.tflite</code>):</strong> A saved file holding millions of learned numerical weights exported into <strong>LiteRT / TensorFlow Lite</strong> format so Android phones can run it offline without needing an internet server.</li>
+    <li><strong>Bounding Boxes:</strong> The bright yellow rectangles (<code>#FACC15</code>) drawn around each detected hazard. The code converts box coordinates from the model’s <code>320×320</code> square back onto your full screen photo accurately.</li>
+    <li><strong>Confidence Score:</strong> A percentage showing how closely the pixels match patterns the AI learned for a pothole. <em>Example:</em> If Confidence Threshold in Settings is <strong>35%</strong>, a detection scoring <strong>91%</strong> is shown in a yellow box, whereas a doubtful crack scoring <strong>22%</strong> is hidden.</li>
+    <li><strong>Inference:</strong> Using an already-trained AI model on a new photo to make predictions (not learning anymore—just applying knowledge).</li>
+    <li><strong>Inference Time / Latency:</strong> How many milliseconds (ms; 1,000 ms = 1 second) the phone takes to examine one picture. On a real Samsung Galaxy M35 5G during testing, inference latency measured around <strong>127 ms – 195 ms</strong> per frame (~5–7 frames every second), while desktop LiteRT tests in <code>MODEL_SETUP.md</code> ran around ~26 ms.</li>
+    <li><strong>Why Lightweight Models Matter on Phones:</strong> Phones run on batteries and smaller chips. A 10 MB model fits easily in memory, keeps the phone cool, and finishes a scan in roughly one-sixth of a second without draining battery rapidly.</li>
+  </ul>
+
+  <h2>3.5 The App’s Exact AI Pipeline (Camera → Result)</h2>
+  <div class="figure-box">
+    <svg viewBox="0 0 780 185" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="780" height="185" fill="#FFFFFF" rx="8"/>
+      <rect x="14" y="48" width="118" height="76" rx="8" fill="#F4F6F8" stroke="#172B3A" stroke-width="1.3"/>
+      <text x="73" y="75" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#172B3A">CameraX / Photo</text>
+      <text x="73" y="92" text-anchor="middle" font-size="9" fill="#687785">Rotated upright</text>
+      <text x="73" y="106" text-anchor="middle" font-size="9" fill="#687785">(640×480 live)</text>
+
+      <line x1="132" y1="86" x2="156" y2="86" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="158,86 150,81 150,91" fill="#087F8C"/>
+
+      <rect x="160" y="48" width="136" height="76" rx="8" fill="#E5F3F4" stroke="#087F8C" stroke-width="1.3"/>
+      <text x="228" y="74" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#087F8C">Pre-processing</text>
+      <text x="228" y="91" text-anchor="middle" font-size="9" fill="#172B3A">Letterbox pad to</text>
+      <text x="228" y="105" text-anchor="middle" font-size="9" fill="#172B3A">320×320 RGB [0..1]</text>
+
+      <line x1="296" y1="86" x2="320" y2="86" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="322,86 314,81 314,91" fill="#087F8C"/>
+
+      <rect x="324" y="48" width="134" height="76" rx="8" fill="#FFF1E6" stroke="#B85C00" stroke-width="1.5"/>
+      <text x="391" y="74" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#B85C00">LiteRT YOLO11n</text>
+      <text x="391" y="91" text-anchor="middle" font-size="9" fill="#172B3A">Outputs 2,100</text>
+      <text x="391" y="105" text-anchor="middle" font-size="9" fill="#172B3A">candidate boxes</text>
+
+      <line x1="458" y1="86" x2="482" y2="86" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="484,86 476,81 476,91" fill="#087F8C"/>
+
+      <rect x="486" y="48" width="136" height="76" rx="8" fill="#F4F6F8" stroke="#087F8C" stroke-width="1.3"/>
+      <text x="554" y="74" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#172B3A">Post-processing</text>
+      <text x="554" y="91" text-anchor="middle" font-size="9" fill="#425466">Filter ≥35% &amp; NMS</text>
+      <text x="554" y="105" text-anchor="middle" font-size="9" fill="#425466">remove duplicates</text>
+
+      <line x1="622" y1="86" x2="646" y2="86" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="648,86 640,81 640,91" fill="#087F8C"/>
+
+      <rect x="650" y="48" width="116" height="76" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+      <text x="708" y="74" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#172B3A">Yellow Boxes</text>
+      <text x="708" y="91" text-anchor="middle" font-size="9" fill="#425466">Pothole 91%</text>
+      <text x="708" y="105" text-anchor="middle" font-size="9" fill="#425466">HIGH / MED / LOW</text>
+    </svg>
+    <div class="figure-caption">
+      <strong>Figure 3.1 — Verified AI Detection Flow (<code>YoloPotholeDetector.kt</code> &amp; <code>YoloPostProcessor.kt</code>):</strong> Each upright image is scaled onto a <code>320×320</code> canvas with grey letterbox borders (<code>RGB 114</code>) so shapes do not stretch. YOLO11n produces <code>2,100</code> anchor predictions (tensor shape <code>[1, 6, 2100]</code>). Next, <code>YoloPostProcessor</code> drops weak scores below threshold and uses <strong>Non-Maximum Suppression (NMS, IoU 0.45)</strong> so five overlapping boxes around one pothole become one clean yellow box.
+    </div>
+  </div>
+
+  <div class="callout-warn">
+    <strong>Important Distinction — Detecting an Object vs Proving Actual Road Danger:</strong><br/>
+    Seeing a rectangle around dark asphalt is <em>not</em> a 100% guarantee of a dangerous pothole. Shadows, wet puddles, or repaired patches can sometimes confuse an AI model (a <em>false positive</em>). That is why RASTA GUARD AI shows a <strong>Confidence %</strong>, assigns an estimated <strong>Severity (LOW / MEDIUM / HIGH)</strong> based on box size and confidence, and lets the human user review before saving or reporting.
+  </div>
+</div>
+
+<!-- CHAPTER 4 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 4</span>
+  <h1>Android App Technology</h1>
+  <p>
+    Having a smart AI model is only half the story. Users still need buttons to tap, a live camera preview on screen, maps to pan, and screens that switch smoothly. Android app technology glues everything together into a friendly mobile application.
+  </p>
+
+  <h2>4.1 Core App Building Blocks</h2>
+
+  <h3>Android (Operating System)</h3>
+  <ul>
+    <li><strong>What is it?</strong> Android is the main operating system software (like Windows on a laptop) that controls the phone’s screen, camera, GPS, speakers, and apps.</li>
+    <li><strong>Why do we need it?</strong> Apps cannot talk directly to hardware chips safely without an operating system managing permissions and memory.</li>
+    <li><strong>How does our app use it?</strong> RASTA GUARD AI runs on Android 8.0 (API 26) and newer, requesting permission before accessing the Camera or Location hardware.</li>
+    <li><strong>Real-life example:</strong> Android is like the school principal who keeps order and grants permission before any club can use the auditorium sound system.</li>
+  </ul>
+
+  <h3>Kotlin (Programming Language)</h3>
+  <ul>
+    <li><strong>What is it?</strong> Kotlin is the modern, concise computer language officially recommended by Google for writing Android apps.</li>
+    <li><strong>Why do we need it?</strong> Kotlin includes safety checks (such as <em>null safety</em>) that prevent many common app crashes—especially when GPS coordinates are temporarily missing indoors.</li>
+    <li><strong>How does our app use it?</strong> All 26 Kotlin source files inside <code>com.rastaguard.ai</code>—from AI post-processing to database saving—are written in Kotlin.</li>
+    <li><strong>Real-life example:</strong> Kotlin is like writing clear, check-listed lab instructions instead of messy, error-prone shorthand.</li>
+  </ul>
+
+  <h3>Jetpack Compose &amp; User Interface (UI)</h3>
+  <ul>
+    <li><strong>What is UI &amp; Jetpack Compose?</strong> The <strong>User Interface (UI)</strong> is everything a person sees and touches on screen (buttons, text, cards, sliders). <strong>Jetpack Compose</strong> is Android’s modern UI toolkit where developers describe how screens should look cleanly using Kotlin functions.</li>
+    <li><strong>Why do we need it?</strong> Whenever underlying numbers change—for instance, a pothole report is saved or distance drops from 80 m to 48 m—Jetpack Compose automatically redraws just the updated text and warning banner cleanly.</li>
+    <li><strong>How does our app use it?</strong> Every single screen (Home, Scanner, Smart Map, Reports, PWD Portal, Settings) is built with Jetpack Compose.</li>
+    <li><strong>Real-life example:</strong> Think of an electronic cricket scoreboard that automatically updates the score the instant a run is added, without anyone repainting the whole board.</li>
+  </ul>
+
+  <h3>Material Design (Material 3)</h3>
+  <ul>
+    <li><strong>What is it?</strong> Google’s visual rulebook for spacing, button shapes, readable text sizes, contrast ratios, and navigation bars.</li>
+    <li><strong>How does our app use it?</strong> RASTA GUARD AI uses Material 3 in a unified Light Civic-Tech palette (<code>#F4F6F8</code> background, <code>#FFFFFF</code> cards, <code>#087F8C</code> teal buttons) so buttons are big enough to tap reliably and labels remain legible outdoors.</li>
+  </ul>
+
+  <h2>4.2 CameraX &amp; Sending Images to the AI Model</h2>
+  <p>
+    <strong>CameraX</strong> is an Android Jetpack library that simplifies controlling cameras across thousands of different Android phone models without hardware bugs. Inside <code>ScannerScreen.kt</code> and <code>ScannerViewModel.kt</code>:
+  </p>
+  <ol>
+    <li><strong>Two simultaneous camera paths:</strong> CameraX opens one <code>Preview</code> stream to display smooth video on screen, and one <code>ImageAnalysis</code> stream (<code>640×480</code> target resolution) to feed frames to the AI detector.</li>
+    <li><strong>Smart backlog prevention:</strong> CameraX uses <code>STRATEGY_KEEP_ONLY_LATEST</code>—if the AI is still busy scanning frame #1, frames #2 and #3 are skipped safely so lag never builds up.</li>
+    <li><strong>Phone-friendly frame pacing:</strong> <code>ScannerViewModel</code> enforces at least <code>140 ms</code> between AI runs (~6–7 scans per second), keeping normal Android phones responsive and cool.</li>
+    <li><strong>Upright rotation &amp; flash:</strong> <code>YoloPotholeDetector</code> rotates each frame upright according to how the phone is held and checks <code>hasFlashUnit()</code> before showing the flashlight button.</li>
+  </ol>
+
+  <h2>4.3 ViewModel &amp; How Screens Connect Together</h2>
+  <ul>
+    <li><strong>What is a ViewModel?</strong> A <strong>ViewModel</strong> is a dedicated screen manager that holds data safely for a screen, fetches results in background threads so the screen never freezes, and keeps data alive during screen refreshes.</li>
+    <li><strong>ViewModels in this project:</strong> Each major screen has its own ViewModel: <code>HomeViewModel</code>, <code>ScannerViewModel</code>, <code>SmartMapViewModel</code>, <code>ReportsViewModel</code>, <code>PwdPortalViewModel</code>, and <code>SettingsViewModel</code>.</li>
+    <li><strong>How screens connect (<code>RastaGuardNavGraph.kt</code>):</strong> A Jetpack <code>NavHost</code> swaps screens smoothly inside one shared <code>Scaffold</code>. The bottom navigation bar switches between the five primary tabs (<strong>Home, Scanner, Map, Reports, PWD</strong>), while the top gear button navigates to <strong>Settings</strong>. Meanwhile, shared services (AI model, Room database, location monitor) live centrally inside <code>AppContainer</code> so every screen stays synchronized.</li>
+  </ul>
+</div>
+
+<!-- CHAPTER 5 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 5</span>
+  <h1>GPS &amp; Location Technology</h1>
+
+  <h2>5.1 What is GPS &amp; How Does a Phone Find Its Location?</h2>
+  <ul>
+    <li><strong>What is it?</strong> <strong>GPS (Global Positioning System)</strong> is a network of satellites orbiting high above Earth that constantly broadcast precise radio time signals.</li>
+    <li><strong>Why do we need it?</strong> Taking a photo of a pothole is far less useful if no one knows which road or kilometre stretch that photo came from.</li>
+    <li><strong>How a phone estimates position:</strong> Your smartphone’s GPS receiver listens to signals from at least four satellites. By measuring the exact fraction of a millisecond each radio wave took to arrive, the phone calculates its distance from each satellite and pinpoints where all those distances meet (a method called <em>trilateration</em>).</li>
+    <li><strong>Real-life example:</strong> If friend A tells you <em>“I am standing 50 m from the school gate”</em> and friend B says <em>“I am 40 m from the library,”</em> combining distance clues from multiple landmarks narrows down your exact spot in the playground.</li>
+  </ul>
+
+  <h2>5.2 Latitude, Longitude, and GPS Coordinates</h2>
+  <ul>
+    <li><strong>Latitude:</strong> Imaginary horizontal lines measuring how far North or South a place is from Earth’s Equator (<code>0°</code>). Example: Ramganj Mandi is near <code>24.6476° North</code>.</li>
+    <li><strong>Longitude:</strong> Imaginary vertical lines measuring how far East or West a place is from the Prime Meridian (<code>0°</code>). Example: Ramganj Mandi is near <code>75.9465° East</code>.</li>
+    <li><strong>GPS Coordinate:</strong> Combining Latitude and Longitude into one unique address pair, such as <code>24.64622, 75.94982</code>. Even a tiny change of <code>0.0001°</code> moves roughly <code>11 metres</code> on the ground!</li>
+  </ul>
+
+  <h2>5.3 Fused Location Provider &amp; GPS Report Tagging</h2>
+  <p>
+    RASTA GUARD AI uses Google Play Services’ <strong>Fused Location Provider</strong> (<code>LocationTracker.kt</code>) with <code>PRIORITY_HIGH_ACCURACY</code> updates roughly every <code>1.5 seconds</code>. Instead of relying solely on raw satellite signals (which struggle inside concrete tunnels or buildings), Fused Location smartly blends GPS satellites with nearby Wi-Fi and mobile tower signals to lock position faster.
+  </p>
+  <p>
+    When the user taps <strong>Save</strong> in the AI Scanner:
+  </p>
+  <ol>
+    <li><code>ScannerViewModel</code> calls <code>hazardMonitor.getCurrentGpsForReport()</code>.</li>
+    <li>It grabs the freshest live coordinate (or falls back to the phone’s best last known location).</li>
+    <li>Those two decimal numbers (<code>latitude</code>, <code>longitude</code>) are stored permanently alongside the saved pothole image and AI confidence score in the offline database.</li>
+  </ol>
+
+  <h2>5.4 Missing GPS, Offline Satellites &amp; Real vs Simulated Coordinates</h2>
+  <ul>
+    <li><strong>Does GPS work without internet?</strong> <strong>Yes!</strong> Satellite radio signals travel directly from space to your phone’s antenna even in Airplane Mode with Wi-Fi and mobile data turned off (though locking indoors without internet can take longer).</li>
+    <li><strong>What if Location Permission is denied or GPS is turned off?</strong> RASTA GUARD AI handles it gracefully: the Home &amp; Scanner screens show <em>“GPS Permission Needed”</em> or <em>“Waiting for location lock,”</em> offers an <em>Enable Location Access</em> button, and still allows saving Gallery detections safely (marking GPS as unavailable rather than crashing).</li>
+    <li><strong>Real GPS vs Simulated Demo Location:</strong> Live GPS mode listens strictly to physical hardware via <code>LocationTracker</code>. NH52 Demo Mode uses predefined text coordinates from <code>DemoRouteData.kt</code> completely separated in memory so real GPS never gets overwritten.</li>
+  </ul>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="190" fill="#FFFFFF" rx="8"/>
+      <!-- Left: Satellites & Real GPS -->
+      <rect x="16" y="16" width="350" height="158" rx="10" fill="#E5F3F4" stroke="#087F8C" stroke-width="1.5"/>
+      <text x="191" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#087F8C">REAL HARDWARE GPS PATH</text>
+      <circle cx="85" cy="70" r="14" fill="#FFFFFF" stroke="#087F8C"/>
+      <text x="85" y="74" text-anchor="middle" font-size="9" font-weight="bold" fill="#172B3A">Sat A</text>
+      <circle cx="191" cy="60" r="14" fill="#FFFFFF" stroke="#087F8C"/>
+      <text x="191" y="64" text-anchor="middle" font-size="9" font-weight="bold" fill="#172B3A">Sat B</text>
+      <circle cx="297" cy="70" r="14" fill="#FFFFFF" stroke="#087F8C"/>
+      <text x="297" y="74" text-anchor="middle" font-size="9" font-weight="bold" fill="#172B3A">Sat C</text>
+      <line x1="95" y1="81" x2="180" y2="120" stroke="#087F8C" stroke-dasharray="4,3"/>
+      <line x1="191" y1="74" x2="191" y2="115" stroke="#087F8C" stroke-dasharray="4,3"/>
+      <line x1="286" y1="81" x2="202" y2="120" stroke="#087F8C" stroke-dasharray="4,3"/>
+      <rect x="108" y="118" width="166" height="42" rx="8" fill="#FFFFFF" stroke="#16834A" stroke-width="1.5"/>
+      <text x="191" y="136" text-anchor="middle" font-size="10" font-weight="bold" fill="#16834A">FusedLocationProvider</text>
+      <text x="191" y="150" text-anchor="middle" font-size="9" fill="#172B3A">True phone coordinates</text>
+
+      <!-- Right: Simulated Demo -->
+      <rect x="394" y="16" width="350" height="158" rx="10" fill="#FFF1E6" stroke="#B85C00" stroke-width="1.5"/>
+      <text x="569" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B85C00">SIMULATED NH52 DEMO PATH</text>
+      <rect x="424" y="55" width="290" height="42" rx="8" fill="#FFFFFF" stroke="#B85C00"/>
+      <text x="569" y="73" text-anchor="middle" font-size="10" font-weight="bold" fill="#172B3A">14 Fixed OSM Highway Vertices</text>
+      <text x="569" y="87" text-anchor="middle" font-size="9" fill="#687785">24.689280, 76.023056 → Morak Corridor</text>
+      <line x1="569" y1="97" x2="569" y2="118" stroke="#B85C00" stroke-width="1.8"/>
+      <polygon points="569,120 564,112 574,112" fill="#B85C00"/>
+      <rect x="444" y="120" width="250" height="40" rx="8" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.5"/>
+      <text x="569" y="137" text-anchor="middle" font-size="10" font-weight="bold" fill="#1565C0">DemoNavigationEngine</text>
+      <text x="569" y="150" text-anchor="middle" font-size="9" fill="#425466">Never alters real GPS or Room DB</text>
+    </svg>
+    <div class="figure-caption">
+      <strong>Figure 5.1 — Real Satellite GPS vs. Isolated Demo Simulation:</strong> Live mode relies on real satellite + Fused Location signals; Demo mode reads fixed NH52 coordinates strictly inside memory so demonstration never corrupts real reports.
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER 6 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 6</span>
+  <h1>Digital Maps &amp; Offline Map Technology</h1>
+
+  <h2>6.1 Digital Maps, OpenStreetMap &amp; Offline <code>.map</code> Files</h2>
+  <ul>
+    <li><strong>Digital Map:</strong> An interactive computer map stored as coordinates and geometry rather than paper ink, allowing smooth zooming, panning, and marker plotting.</li>
+    <li><strong>OpenStreetMap (OSM):</strong> Often called the <em>“Wikipedia of Maps,”</em> OpenStreetMap is a free, community-created global map built by volunteers and mappers worldwide. Anyone can inspect and use OSM data openly as long as credit is given.</li>
+    <li><strong>The NH52 <code>.map</code> File (<code>nh52_corridor.map</code>):</strong> Instead of bundling all of India (a 1.63 GB file!), a compact regional extract of real OpenStreetMap data covering <strong>Ramganj Mandi → Morak → Dara → Ravtha → Kota</strong> (<code>24.50°N–25.30°N</code>, <code>75.65°E–76.15°E</code>, containing 32,355 road/map ways) was compiled into <code>nh52_corridor.map</code> measuring just <strong>1.69 MB</strong> (<code>1,690,686</code> bytes).</li>
+  </ul>
+
+  <h2>6.2 Vector Maps &amp; Mapsforge (Drawing Maps Without Internet)</h2>
+  <ul>
+    <li><strong>What is a Vector Map?</strong> Imagine two ways to save a triangle: saving a heavy photograph (a <em>raster bitmap</em>, which turns blurry when zoomed in) versus saving <em>three corner coordinates and a rule to draw lines between them</em> (a <strong>vector map</strong>). Vector maps stay razor-sharp at every zoom level!</li>
+    <li><strong>What is Mapsforge?</strong> Mapsforge (<code>0.25.0</code> in this app) is an open-source Android map rendering library that reads compact vector <code>.map</code> files directly on the phone and paints roads, rivers, railways, building outlines, and town names using <code>MapsforgeThemes.OSMARENDER</code>.</li>
+    <li><strong>How Offline Loading Works (<code>OfflineMapManager.kt</code>):</strong> When the app opens, it copies <code>nh52_corridor.map</code> in tiny 32 KB pieces into private app storage (<code>filesDir/maps/nh52_corridor.map</code>), checks the file boundary header without wasting RAM, and hands it to <code>TileRendererLayer</code>. Zero Google Maps API key, zero billing, and zero internet needed!</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Online Maps (e.g., Google Maps)</th>
+        <th>Offline Mapsforge Vector Map (Our App)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Internet Needed?</strong></td>
+        <td>Yes, continuously downloads map tiles</td>
+        <td><strong>No</strong> — works 100% offline in Airplane Mode</td>
+      </tr>
+      <tr>
+        <td><strong>API Key / Billing</strong></td>
+        <td>Requires paid API key &amp; cloud account</td>
+        <td><strong>Free</strong> — requires no API key or billing</td>
+      </tr>
+      <tr>
+        <td><strong>How It Stores Data</strong></td>
+        <td>Cached temporary data from servers</td>
+        <td>Local <code>1.69 MB</code> vector file in app storage</td>
+      </tr>
+      <tr>
+        <td><strong>Road Updates</strong></td>
+        <td>Updates automatically from cloud</td>
+        <td>Needs a newer <code>.map</code> file (supported via Settings)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6.3 Markers, Route Polylines &amp; NH52 Road Alignment</h2>
+  <ul>
+    <li><strong>Map Markers (Pins):</strong> Tappable pin icons placed at exact <code>(latitude, longitude)</code> points—<strong>Red</strong> for Pending potholes, <strong>Green</strong> for Repaired, <strong>Yellow (!)</strong> for Newly Detected in this session, and a <strong>Blue circle</strong> for vehicle/user position.</li>
+    <li><strong>Route Polyline:</strong> A continuous connected line (a <em>poly-line</em>, meaning “many connected line segments”) drawn along 14 exact road points extracted straight from <code>nh52_corridor.map</code> so the simulated car stays strictly inside the NH52 carriageway instead of cutting diagonally across farmland.</li>
+  </ul>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="205" fill="#FFFFFF" rx="8"/>
+      <!-- Simulated map tile background -->
+      <rect x="20" y="15" width="460" height="175" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <!-- Background mapped grid roads -->
+      <line x1="20" y1="80" x2="480" y2="115" stroke="#CBD5E1" stroke-width="6"/>
+      <line x1="150" y1="15" x2="210" y2="190" stroke="#E2E8ED" stroke-width="4"/>
+      <rect x="70" y="40" width="38" height="24" fill="#FDE68A" stroke="#CBD5E1"/>
+      <rect x="330" y="128" width="45" height="28" fill="#FDE68A" stroke="#CBD5E1"/>
+      <!-- NH52 Highway & Polyline -->
+      <polyline points="420,175 340,145 270,115 205,90 140,62 65,30" fill="none" stroke="#86EFAC" stroke-width="12" stroke-linecap="round"/>
+      <polyline points="420,175 340,145 270,115 205,90 140,62 65,30" fill="none" stroke="#087F8C" stroke-width="4.5" stroke-linecap="round"/>
+      <text x="105" y="42" font-size="9.5" font-weight="bold" fill="#172B3A">To Morak (NH52)</text>
+      <text x="345" y="176" font-size="9.5" font-weight="bold" fill="#172B3A">Ramganj Mandi Start</text>
+
+      <!-- Blue Vehicle Dot -->
+      <circle cx="340" cy="145" r="22" fill="#1565C0" fill-opacity="0.14" stroke="#1565C0" stroke-width="1.5"/>
+      <circle cx="340" cy="145" r="8" fill="#1565C0" stroke="#FFFFFF" stroke-width="2.5"/>
+      <text x="348" y="132" font-size="9.5" font-weight="bold" fill="#1565C0">Blue Vehicle</text>
+
+      <!-- Red Pending Demo Pothole Pin -->
+      <circle cx="205" cy="90" r="9" fill="#C62828" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="218" y="84" font-size="9.5" font-weight="bold" fill="#C62828">Red Hazard (NH52_POTHOLE_01)</text>
+
+      <!-- Right Legend Panel -->
+      <rect x="500" y="15" width="240" height="175" rx="10" fill="#F4F6F8" stroke="#E2E8ED"/>
+      <text x="520" y="40" font-size="11" font-weight="bold" fill="#172B3A">Offline Vector Layer Stack</text>
+      <text x="520" y="62" font-size="9.5" fill="#425466">• Layer 1: Mapsforge OSM Roads</text>
+      <text x="520" y="82" font-size="9.5" fill="#087F8C">• Layer 2: Teal Route Polyline</text>
+      <text x="520" y="102" font-size="9.5" fill="#1565C0">• Layer 3: Blue Vehicle + Radius</text>
+      <text x="520" y="122" font-size="9.5" fill="#C62828">• Layer 4: Red Pending Pin</text>
+      <text x="520" y="142" font-size="9.5" fill="#16834A">• Layer 4: Green Repaired Pin</text>
+      <text x="520" y="162" font-size="9.5" fill="#B85C00">• Layer 4: Yellow New Detection</text>
+      <text x="520" y="180" font-size="8.5" fill="#687785">© OpenStreetMap contributors</text>
+    </svg>
+    <div class="figure-caption">
+      <strong>Figure 6.1 — Offline Map Layers &amp; Markers:</strong> Mapsforge paints base OSM roads first (bottom layer), then overlays the route polyline, blue location dot, and tappable colour-coded pins on top.
+    </div>
+  </div>
+
+  <div class="callout-teal">
+    <strong>OpenStreetMap Attribution &amp; ODbL Licence:</strong><br/>
+    OpenStreetMap shares map data freely under the <strong>Open Database License (ODbL)</strong>. That licence requires apps using OSM data to credit contributors clearly. That is why Smart Map and Settings always display <strong>“© OpenStreetMap contributors”</strong>.
+  </div>
+</div>
+
+<!-- CHAPTER 7 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 7</span>
+  <h1>Database &amp; Report Management</h1>
+
+  <h2>7.1 Databases, SQLite &amp; Room</h2>
+  <ul>
+    <li><strong>What is a Database?</strong> An organized electronic filing cabinet stored inside the phone that remembers records cleanly even if you close the app or switch off the phone.</li>
+    <li><strong>What is SQLite?</strong> A compact, fast, file-based database engine built directly into Android. Instead of renting an internet database server, Android saves everything inside a single local file (here named <code>rasta_guard_offline.db</code>).</li>
+    <li><strong>What is Room Database?</strong> Google’s official Android helper library sitting over SQLite. It checks database commands while the code is being built so typos cannot crash the app, and automatically pushes fresh updates whenever a row changes.</li>
+  </ul>
+
+  <h3>Tables, Columns, Rows, and Records Explained Simply</h3>
+  <ul>
+    <li><strong>Table:</strong> Like a single spreadsheet sheet (our app uses a table called <code>pothole_reports</code>).</li>
+    <li><strong>Column:</strong> Each named piece of information stored for every report (like <em>Road Name</em>, <em>Confidence</em>, <em>Status</em>).</li>
+    <li><strong>Row / Record:</strong> One complete saved entry inside the table—one row equals one saved pothole report.</li>
+  </ul>
+
+  <h2>7.2 How Reports Are Saved &amp; Retrieved Offline</h2>
+  <p>
+    When you tap <strong>Save</strong> in Scanner, <code>PotholeRepository.kt</code> compresses the detected road photo as a JPEG image inside <code>filesDir/captures/</code> and inserts one new record into Room’s <code>pothole_reports</code> table. Both Home counters, Smart Map pins, and Reports search read from that exact same offline table via live reactive streams (<code>Flow</code>), meaning changes appear instantly across every screen and remain saved forever until deleted.
+  </p>
+
+  <div class="callout-warn">
+    <strong>Illustrative Sample Table Only (Not Real User Data):</strong> The table below shows an <em>example</em> of how <code>PotholeReportEntity</code> organizes saved records inside <code>rasta_guard_offline.db</code>. Actual user data stays private on your own phone.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>id</th>
+        <th>label</th>
+        <th>confidence</th>
+        <th>severity</th>
+        <th>latitude, longitude</th>
+        <th>roadName</th>
+        <th>sourceMode</th>
+        <th>status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>1</code></td>
+        <td>Pothole</td>
+        <td><code>0.91</code> (91%)</td>
+        <td>HIGH</td>
+        <td><code>24.64626, 75.94984</code></td>
+        <td>NH52 near Morak</td>
+        <td>LIVE_CAMERA</td>
+        <td><strong style="color:#C62828;">PENDING</strong></td>
+      </tr>
+      <tr>
+        <td><code>2</code></td>
+        <td>Sewage-Manhole</td>
+        <td><code>0.78</code> (78%)</td>
+        <td>MEDIUM</td>
+        <td><code>24.64910, 75.94720</code></td>
+        <td>Station Road</td>
+        <td>GALLERY</td>
+        <td><strong style="color:#16834A;">REPAIRED</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:9.2pt; color:#687785;">
+    <em>Additional columns stored per row:</em> <code>imagePath</code> (path to JPEG photo on phone), <code>timestampMillis</code> (exact capture time), and <code>notes</code> (optional text).
+  </p>
+
+  <h2>7.3 Keeping Demo Data Strictly Separate from Real Reports</h2>
+  <p>
+    Look closely at how RASTA GUARD AI protects your real database: <code>DemoRouteData.fixedDemoHazard</code> (<code>NH52_POTHOLE_01</code>) lives purely in temporary Kotlin code memory for demonstration. There is <strong>no database insert</strong> for demo hazards—so enabling NH52 Demo Mode never adds fake reports to your Total Detected, Pending, or Repaired counters, and never sends fake proof to PWD!
+  </p>
+</div>
+
+<!-- CHAPTER 8 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 8</span>
+  <h1>How the Complete System Works</h1>
+  <p>
+    Now let us connect all chapters into one seamless, end-to-end journey—from opening RASTA GUARD AI to warning drivers and filing evidence with authorities. Every step below matches actual implemented code paths:
+  </p>
+
+  <ol>
+    <li><strong>User opens the app:</strong> <code>RastaGuardApp</code> starts Mapsforge graphics (<code>AndroidGraphicFactory</code>), opens Room database <code>rasta_guard_offline.db</code>, copies <code>nh52_corridor.map</code> to internal storage if missing, and requests GPS permission in <code>MainActivity</code>.</li>
+    <li><strong>User opens AI Scanner:</strong> Taps <em>Start AI Scan</em> or the bottom <em>Scanner</em> tab. Checks Camera permission (shows clean request card if missing).</li>
+    <li><strong>Camera captures road images (or user picks photo):</strong> CameraX starts live preview + <code>640×480</code> image analysis (or loads a Gallery photo / 4 bundled road samples).</li>
+    <li><strong>YOLO11n AI model processes image:</strong> <code>YoloPotholeDetector</code> scales frame to <code>320×320</code>, executes <code>pothole2v.tflite</code> LiteRT neural network (~127–195 ms on Galaxy M35 5G), and <code>YoloPostProcessor</code> filters boxes above Settings confidence threshold (default <code>35%</code>).</li>
+    <li><strong>App identifies possible road hazard:</strong> <code>BoundingBoxOverlay</code> paints bright yellow boxes (<code>#FACC15</code>) labelled <em>Pothole</em> or <em>Sewage-Manhole</em> with confidence percentage.</li>
+    <li><strong>GPS provides location:</strong> <code>HazardMonitorCoordinator</code> pulls freshest coordinate from <code>FusedLocationProvider</code> (e.g., <code>24.64622, 75.94982</code>).</li>
+    <li><strong>User saves report:</strong> Tapping <strong>Save</strong> writes the image to <code>filesDir/captures/</code> and inserts a <code>PENDING</code> record into Room SQLite (adding <code>+1</code> Citizen Safety Point).</li>
+    <li><strong>Report is stored locally offline:</strong> Reports tab, Home telemetry counts, and PWD proof formatter update immediately via Kotlin <code>Flow</code>—surviving app restarts completely offline.</li>
+    <li><strong>Smart Map displays hazard &amp; triggers proximity monitor:</strong> Mapsforge offline map plots the pin (Yellow if new in current session, Red if Pending, Green if Repaired), and Haversine math warns via HUD banner, TTS voice, and vibration whenever GPS enters alert radius (default <code>50 m</code>).</li>
+    <li><strong>User accesses PWD complaint portal:</strong> On <em>PWD Portal</em>, user taps <strong>Copy Details</strong> / <strong>Share Proof</strong> and launches <code>https://pgportal.gov.in/</code> (or another configured official portal URL) to file an external complaint manually.</li>
+  </ol>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="320" fill="#FFFFFF" rx="8"/>
+      <!-- Row 1 -->
+      <rect x="25" y="18" width="155" height="50" rx="8" fill="#E5F3F4" stroke="#087F8C" stroke-width="1.5"/>
+      <text x="102" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#172B3A">1. Open App</text>
+      <text x="102" y="54" text-anchor="middle" font-size="8.5" fill="#425466">Init Map + DB + GPS</text>
+
+      <line x1="180" y1="43" x2="210" y2="43" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="212,43 204,38 204,48" fill="#087F8C"/>
+
+      <rect x="214" y="18" width="160" height="50" rx="8" fill="#F4F6F8" stroke="#172B3A" stroke-width="1.3"/>
+      <text x="294" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#172B3A">2–3. Scanner</text>
+      <text x="294" y="54" text-anchor="middle" font-size="8.5" fill="#425466">CameraX or Gallery Frame</text>
+
+      <line x1="374" y1="43" x2="404" y2="43" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="406,43 398,38 398,48" fill="#087F8C"/>
+
+      <rect x="408" y="18" width="165" height="50" rx="8" fill="#FFF1E6" stroke="#B85C00" stroke-width="1.5"/>
+      <text x="490" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85C00">4. LiteRT YOLO11n</text>
+      <text x="490" y="54" text-anchor="middle" font-size="8.5" fill="#172B3A">320×320 Inference</text>
+
+      <line x1="573" y1="43" x2="603" y2="43" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="605,43 597,38 597,48" fill="#087F8C"/>
+
+      <rect x="607" y="18" width="130" height="50" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+      <text x="672" y="39" text-anchor="middle" font-size="10" font-weight="bold" fill="#172B3A">5. Yellow Boxes?</text>
+      <text x="672" y="54" text-anchor="middle" font-size="8.5" fill="#425466">Confidence ≥ 35%</text>
+
+      <!-- Down arrow from 5 to 6 -->
+      <line x1="672" y1="68" x2="672" y2="112" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="672,114 667,106 677,106" fill="#087F8C"/>
+
+      <!-- Row 2 (right to left flow) -->
+      <rect x="570" y="116" width="167" height="52" rx="8" fill="#E5F3F4" stroke="#087F8C" stroke-width="1.5"/>
+      <text x="653" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#087F8C">6. Attach GPS Fix</text>
+      <text x="653" y="153" text-anchor="middle" font-size="8.5" fill="#172B3A">Lat / Lon Coordinates</text>
+
+      <line x1="570" y1="142" x2="532" y2="142" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="530,142 538,137 538,147" fill="#087F8C"/>
+
+      <rect x="358" y="116" width="170" height="52" rx="8" fill="#E7F5EC" stroke="#16834A" stroke-width="1.5"/>
+      <text x="443" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#16834A">7–8. Save Offline</text>
+      <text x="443" y="153" text-anchor="middle" font-size="8.5" fill="#172B3A">Room DB + JPEG File</text>
+
+      <line x1="358" y1="142" x2="320" y2="142" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="318,142 326,137 326,147" fill="#087F8C"/>
+
+      <rect x="135" y="116" width="181" height="52" rx="8" fill="#FDECEC" stroke="#C62828" stroke-width="1.5"/>
+      <text x="225" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#C62828">9A. Smart Map Pins</text>
+      <text x="225" y="153" text-anchor="middle" font-size="8.5" fill="#172B3A">Offline NH52 OSM Map</text>
+
+      <!-- Branch down to 9B & 10 -->
+      <line x1="225" y1="168" x2="225" y2="216" stroke="#C62828" stroke-width="2"/>
+      <polygon points="225,218 220,210 230,210" fill="#C62828"/>
+
+      <line x1="443" y1="168" x2="443" y2="216" stroke="#087F8C" stroke-width="2"/>
+      <polygon points="443,218 438,210 448,210" fill="#087F8C"/>
+
+      <rect x="105" y="220" width="240" height="68" rx="10" fill="#FDECEC" stroke="#C62828" stroke-width="1.5"/>
+      <text x="225" y="244" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#C62828">9B. Proximity Driver Alert</text>
+      <text x="225" y="261" text-anchor="middle" font-size="9" fill="#172B3A">Haversine Distance ≤ Alert Radius</text>
+      <text x="225" y="276" text-anchor="middle" font-size="9" fill="#425466">HUD Warning + TTS Voice + Vibration</text>
+
+      <rect x="380" y="220" width="270" height="68" rx="10" fill="#E5F3F4" stroke="#087F8C" stroke-width="1.5"/>
+      <text x="515" y="244" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#087F8C">10. Citizen Reporting (PWD Portal)</text>
+      <text x="515" y="261" text-anchor="middle" font-size="9" fill="#172B3A">Copy GPS &amp; Confidence Proof</text>
+      <text x="515" y="276" text-anchor="middle" font-size="9" fill="#425466">Open https://pgportal.gov.in/ in Browser</text>
+    </svg>
+    <div class="figure-caption">
+      <strong>Figure 8.1 — Master End-to-End Flowchart:</strong> Follow steps 1 through 10 to trace how a road pothole travels from camera pixels all the way to offline safety alerts and citizen complaint preparation.
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER 9 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 9</span>
+  <h1>NH52 Demo Mode (Road Simulation Explained)</h1>
+
+  <h2>9.1 Why Do We Need a Demo Mode?</h2>
+  <p>
+    During a school science exhibition or classroom evaluation, you are standing indoors next to a table—not driving at 50 km/h on a National Highway! Without a simulator, a teacher or judge could never watch your app count down from 250 m → 75 m → 50 m → 20 m → 10 m and announce spoken pothole warnings live. <strong>NH52 Demo Mode</strong> <span class="badge badge-demo">Simulated</span> solves that problem safely and deterministically.
+  </p>
+
+  <h2>9.2 What is Simulation &amp; How Were Actual Road Coordinates Chosen?</h2>
+  <p>
+    A <strong>simulation</strong> is a controlled computer rehearsal that imitates real-world motion using math rather than physical movement. Earlier prototypes sometimes showed vehicles jumping along rough straight lines across empty land. In Version 2.0.0 of RASTA GUARD AI, the developer inspected the actual offline map file (<code>nh52_corridor.map</code>) and extracted <strong>14 real highway points</strong> lying directly on the northbound lane of <strong>National Highway 52 (NH52)</strong> between <strong>Ramganj Mandi</strong> and <strong>Morak</strong> (~<code>1.21 km</code> stretch).
+  </p>
+  <ul>
+    <li><strong>Vehicle Start Point (Vertex 0):</strong> <code>24.689280, 76.023056</code> (NH52 Ramganj Mandi Outskirts)</li>
+    <li><strong>Fixed Demo Pothole (<code>NH52_POTHOLE_01</code> at Vertex 2):</strong> <code>24.690897, 76.021206</code> — lying directly on the mapped highway curve <strong>260.3 metres ahead</strong> of the starting position!</li>
+  </ul>
+
+  <h2>9.3 What is Interpolation? (Moving Smoothly Between Two Points)</h2>
+  <ul>
+    <li><strong>What is it?</strong> <strong>Interpolation</strong> means finding points smoothly along a straight line <em>in between</em> a known starting point and an ending point.</li>
+    <li><strong>Why do we need it?</strong> Our NH52 route has 14 road corner points spaced ~50 to ~157 metres apart. If the car only jumped from corner to corner, it would teleport! Interpolation splits every road segment into tiny steps every <code>200 ms</code> (5 times per second).</li>
+    <li><strong>Simple real-life example:</strong> If Lamp Post A is at <code>0 m</code> and Lamp Post B is at <code>100 m</code>, standing <strong>25% (fraction 0.25)</strong> of the way from A to B places you cleanly at <code>25 m</code>. Inside <code>GeoUtils.interpolate()</code>, the app calculates <code>start + (end − start) × fraction</code> for both latitude and longitude!</li>
+  </ul>
+
+  <h2>9.4 What is Haversine Distance &amp; How Does Distance Calculation Work?</h2>
+  <p>
+    Because Earth is round like a giant sphere (not flat like a sheet of paper), normal flat-grid geometry loses accuracy over long curves. The <strong>Haversine Formula</strong> (implemented in <code>GeoUtils.haversineDistanceMeters</code> using Earth’s radius <code>6,371,000 m</code>) calculates the true shortest surface distance between any two GPS points—the simulated Blue vehicle <code>(lat1, lon1)</code> and the fixed Red pothole <code>(lat2, lon2)</code>.
+  </p>
+
+  <h2>9.5 Progressive 4-Stage Warning System (75 m, 50 m, 20 m, 10 m)</h2>
+  <p>
+    Inside <code>DemoWarningEngine</code>, warnings trigger strictly from calculated Haversine distance—<strong>never</strong> based on guesswork timers:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Distance Band</th>
+        <th>Stage Name</th>
+        <th>Banner Colour &amp; Screen Text</th>
+        <th>Spoken Alert &amp; Vibration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>&gt; 75 metres</strong></td>
+        <td><code>NONE</code></td>
+        <td>No warning card shown (clear road ahead)</td>
+        <td>Silent</td>
+      </tr>
+      <tr>
+        <td><strong>≤ 75 metres</strong></td>
+        <td><code>APPROACH_75M</code></td>
+        <td>Amber/Orange: <em>“POTHOLE AHEAD — 75 METERS. SLOW DOWN”</em></td>
+        <td>Spoken TTS + vibration pulse <strong>once</strong></td>
+      </tr>
+      <tr>
+        <td><strong>≤ 50 metres</strong></td>
+        <td><code>WARNING_50M</code></td>
+        <td>Amber/Orange: <em>“APPROACHING HAZARD WARNING”</em></td>
+        <td>Spoken TTS + vibration pulse <strong>once</strong></td>
+      </tr>
+      <tr>
+        <td><strong>≤ 20 metres</strong></td>
+        <td><code>CRITICAL_20M</code></td>
+        <td>Danger Red: <em>“CRITICAL PROXIMITY WARNING”</em></td>
+        <td>Urgent spoken TTS + vibration <strong>once</strong></td>
+      </tr>
+      <tr>
+        <td><strong>≤ 10 metres</strong></td>
+        <td><code>IMMINENT_10M</code></td>
+        <td>Danger Red: <em>“POTHOLE AHEAD / NH52_POTHOLE_01 • X METRES AWAY / SLOW DOWN”</em></td>
+        <td>Final imminent TTS + vibration <strong>once</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Notice the smart anti-spam rule: each of the four stages (<code>75m</code>, <code>50m</code>, <code>20m</code>, <code>10m</code>) triggers <strong>only once per approach</strong> because <code>DemoWarningEngine</code> remembers triggered stages inside a set (<code>triggeredStages</code>) and only clears them when you tap <strong>Reset</strong>. Once the vehicle drives more than <code>25 m</code> <em>past</em> the hazard waypoint, the warning clears cleanly!
+  </p>
+
+  <h2>9.6 Demo Controls &amp; Step-by-Step Simulated Journey</h2>
+  <ul>
+    <li><strong>Start / Pause / Resume / Reset:</strong> Pressing <strong>Start</strong> advances the vehicle at the configurable Settings speed (default <code>14 m/s</code> ≈ <code>50 km/h</code>). <strong>Pause</strong> freezes movement mid-road without losing position or triggered warning memory; <strong>Resume</strong> continues smoothly; <strong>Reset</strong> teleports back to Vertex 0 (<code>~260 m</code> away) and re-arms all four warning stages.</li>
+    <li><strong>Strict Separation Rule:</strong> Switching back to <em>Live GPS</em> immediately pauses the simulation, hides the red demo hazard, and restores your physical GPS dot.</li>
+  </ul>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="155" fill="#FFFFFF" rx="8"/>
+      <!-- Highway bar -->
+      <line x1="40" y1="78" x2="720" y2="78" stroke="#087F8C" stroke-width="6" stroke-linecap="round"/>
+      <!-- Start Vehicle -->
+      <circle cx="60" cy="78" r="10" fill="#1565C0" stroke="#FFFFFF" stroke-width="2.5"/>
+      <text x="60" y="54" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1565C0">Start (260 m)</text>
+      <text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#687785">Stage: NONE</text>
+      <!-- 75m -->
+      <circle cx="235" cy="78" r="7" fill="#B85C00"/>
+      <text x="235" y="54" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#B85C00">75 m Mark</text>
+      <text x="235" y="108" text-anchor="middle" font-size="8.5" fill="#B85C00">Warning 1 (Voice)</text>
+      <!-- 50m -->
+      <circle cx="370" cy="78" r="7" fill="#B85C00"/>
+      <text x="370" y="54" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#B85C00">50 m Mark</text>
+      <text x="370" y="108" text-anchor="middle" font-size="8.5" fill="#B85C00">Warning 2 (Voice)</text>
+      <!-- 20m -->
+      <circle cx="505" cy="78" r="7" fill="#C62828"/>
+      <text x="505" y="54" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#C62828">20 m Mark</text>
+      <text x="505" y="108" text-anchor="middle" font-size="8.5" fill="#C62828">Warning 3 (Critical)</text>
+      <!-- 10m -->
+      <circle cx="595" cy="78" r="7" fill="#C62828"/>
+      <text x="595" y="54" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#C62828">10 m</text>
+      <text x="595" y="108" text-anchor="middle" font-size="8.5" fill="#C62828">Final Alert</text>
+      <!-- Pothole -->
+      <circle cx="675" cy="78" r="11" fill="#C62828" stroke="#FFFFFF" stroke-width="2.5"/>
+      <text x="675" y="45" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#C62828">NH52_POTHOLE_01</text>
+      <text x="675" y="108" text-anchor="middle" font-size="8.5" fill="#172B3A">0 m (Vertex 2)</text>
+    </svg>
+    <div class="figure-caption">
+      <strong>Figure 9.1 — Illustrated NH52 Approach Timeline:</strong> Starting ~260 m away on NH52 at <code>14 m/s</code>, the Blue simulated car crosses 75 m (~13s), 50 m (~15s), 20 m (~17s), and 10 m (~18s), sounding each progressive alert once before passing <code>NH52_POTHOLE_01</code>.
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER 10 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 10</span>
+  <h1>Alerts &amp; Safety Features</h1>
+
+  <h2>10.1 What is a Proximity Alert &amp; How Does Distance-Based Warning Work?</h2>
+  <p>
+    A <strong>proximity alert</strong> is an automatic warning triggered when two coordinates come closer than a chosen safety distance—similar to parking sensors beeping faster as a car backs near a wall. Inside RASTA GUARD AI:
+  </p>
+  <ul>
+    <li><strong>In Live GPS Mode (<code>ProximityAlertEngine</code>):</strong> Checks Haversine distance from your real phone location to every <code>PENDING</code> geotagged pothole saved in Room SQLite against your Settings radius (default <code>50 m</code>). To stop annoying repeats, it uses a <strong>15-second cooldown</strong> and a <strong>15-metre exit hysteresis</strong> (meaning once alerted, you must move more than <code>alertRadius + 15 m = 65 m</code> away before that hazard can re-alert).</li>
+    <li><strong>In NH52 Demo Mode (<code>DemoWarningEngine</code>):</strong> Uses four fixed progressive thresholds (<code>75 m</code>, <code>50 m</code>, <code>20 m</code>, <code>10 m</code>), firing once per stage per approach.</li>
+  </ul>
+
+  <h2>10.2 Voice Alerts (Text-to-Speech) &amp; Vibration Feedback</h2>
+  <ul>
+    <li><strong>Text-to-Speech (TTS):</strong> Built-in Android voice synthesis (<code>HazardAlertController.kt</code>, configured to Indian English <code>en-IN</code> falling back to <code>en-US</code>) speaks warnings clearly through the phone speaker or Bluetooth helmet/car audio so the driver keeps eyes on the road ahead.</li>
+    <li><strong>Vibration Feedback:</strong> Android <code>VibrationEffect.createWaveform</code> pulses the phone’s vibrator (<code>220 ms</code> pause <code>110 ms</code> strong <code>320 ms</code>)—especially useful on noisy motorcycles or in loud traffic cabins where audio may be hard to hear.</li>
+  </ul>
+
+  <h2>10.3 Semantic Colour System (Hazards vs Vehicle)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Colour</th>
+        <th>Exact Meaning Across App</th>
+        <th>Where It Appears</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong style="color:#C62828;">RED (<code>#C62828</code>)</strong></td>
+        <td>Pending / Unrepaired Hazard &amp; Critical Alerts</td>
+        <td>Pending map pins, <code>NH52_POTHOLE_01</code> pin, 20m/10m banners, PENDING report pills</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#16834A;">GREEN (<code>#16834A</code>)</strong></td>
+        <td>Repaired / Safe Hazard</td>
+        <td>Repaired map pins, REPAIRED report pills, Monitoring Active indicator</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#B85C00;">YELLOW (<code>#FACC15</code>)</strong></td>
+        <td>Newly Detected Hazard &amp; AI Bounding Boxes</td>
+        <td>Yellow <code>!</code> pins for freshly saved reports in session, Scanner YOLO bounding boxes</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#1565C0;">BLUE (<code>#1565C0</code>)</strong></td>
+        <td>Simulated Vehicle / Active User GPS Location</td>
+        <td>Blue GPS position dot (Live) &amp; Blue simulated NH52 vehicle dot (Demo)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-danger">
+    <strong>Important Safety Disclaimer:</strong><br/>
+    RASTA GUARD AI is a driver-assistance and civic-reporting prototype. Because AI models can miss poorly lit potholes and GPS can lag behind fast-moving vehicles, <strong>this app does NOT guarantee accident prevention</strong>. Drivers must always keep their eyes on the road, follow traffic laws, and maintain safe speeds.
+  </div>
+</div>
+
+<!-- CHAPTER 11 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 11</span>
+  <h1>Technical Architecture</h1>
+  <p>
+    Great software works like a well-organized team: each member has one clear job. RASTA GUARD AI follows an <strong>MVVM-inspired layered architecture</strong> (Model–View–ViewModel) wired cleanly through <code>AppContainer</code>:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Layer / Technology</th>
+        <th>Key Files in Project</th>
+        <th>Role &amp; Why Selected</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>UI Layer (Jetpack Compose + Material 3)</strong></td>
+        <td><code>HomeScreen</code>, <code>ScannerScreen</code>, <code>SmartMapScreen</code>, <code>ReportsScreen</code>, <code>PwdPortalScreen</code>, <code>SettingsScreen</code></td>
+        <td>Draws clean light screens &amp; reactive Material 3 controls with minimal boilerplate.</td>
+      </tr>
+      <tr>
+        <td><strong>State Holders (ViewModels)</strong></td>
+        <td><code>HomeViewModel</code>, <code>ScannerViewModel</code>, <code>SmartMapViewModel</code>, etc.</td>
+        <td>Keeps UI data alive and exposes clean <code>StateFlow</code> updates to screens.</td>
+      </tr>
+      <tr>
+        <td><strong>AI Engine (CameraX + LiteRT YOLO11n)</strong></td>
+        <td><code>YoloPotholeDetector.kt</code>, <code>YoloPostProcessor.kt</code>, <code>pothole2v.tflite</code></td>
+        <td>Runs neural network detection fast and offline directly on phone hardware.</td>
+      </tr>
+      <tr>
+        <td><strong>Offline Map Engine (Mapsforge + OSM)</strong></td>
+        <td><code>OfflineMapManager.kt</code>, <code>OfflineHazardOverlayHelper.kt</code>, <code>nh52_corridor.map</code></td>
+        <td>Renders true vector roads &amp; interactive pins offline with zero Google Maps API keys.</td>
+      </tr>
+      <tr>
+        <td><strong>Location &amp; Alert Coordinators</strong></td>
+        <td><code>LocationTracker.kt</code>, <code>DemoNavigationEngine.kt</code>, <code>DemoWarningEngine</code>, <code>ProximityAlertEngine.kt</code></td>
+        <td>Runs Fused GPS OR isolated NH52 Demo and computes Haversine alerts.</td>
+      </tr>
+      <tr>
+        <td><strong>Local Persistence (Room SQLite + DataStore)</strong></td>
+        <td><code>RastaGuardDatabase.kt</code>, <code>PotholeReportDao.kt</code>, <code>SettingsDataStore.kt</code></td>
+        <td>Stores saved pothole reports, images, and user preferences offline safely.</td>
+      </tr>
+      <tr>
+        <td><strong>Hardware Feedback (TTS + Vibrator)</strong></td>
+        <td><code>HazardAlertController.kt</code></td>
+        <td>Speaks audio warnings and vibrates phone upon entering alert zones.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="235" fill="#FFFFFF" rx="8"/>
+      <!-- Tier 1: UI -->
+      <rect x="30" y="14" width="700" height="44" rx="8" fill="#E5F3F4" stroke="#087F8C" stroke-width="1.5"/>
+      <text x="380" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#087F8C">Presentation Layer — Jetpack Compose UI (6 Screens + RastaGuardNavGraph)</text>
+      <text x="380" y="49" text-anchor="middle" font-size="9" fill="#172B3A">Displays Light Civic-Tech cards, yellow AI boxes, Mapsforge MapView, and warnings</text>
+
+      <!-- Tier 2: ViewModel -->
+      <rect x="30" y="70" width="700" height="40" rx="8" fill="#F4F6F8" stroke="#687785" stroke-width="1.3"/>
+      <text x="380" y="88" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#172B3A">ViewModel Layer — Kotlin StateFlows (Home, Scanner, SmartMap, Reports, PWD, Settings)</text>
+      <text x="380" y="102" text-anchor="middle" font-size="8.5" fill="#687785">Combines data streams &amp; handles user button taps cleanly</text>
+
+      <!-- Tier 3: Engines -->
+      <rect x="30" y="122" width="224" height="50" rx="8" fill="#FFF1E6" stroke="#B85C00" stroke-width="1.3"/>
+      <text x="142" y="143" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85C00">AI Vision Engine</text>
+      <text x="142" y="158" text-anchor="middle" font-size="8.5" fill="#172B3A">CameraX + LiteRT YOLO11n</text>
+
+      <rect x="268" y="122" width="224" height="50" rx="8" fill="#FFF1E6" stroke="#B85C00" stroke-width="1.3"/>
+      <text x="380" y="143" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85C00">Location &amp; Alerts</text>
+      <text x="380" y="158" text-anchor="middle" font-size="8.5" fill="#172B3A">Fused GPS | NH52 Demo | TTS</text>
+
+      <rect x="506" y="122" width="224" height="50" rx="8" fill="#E7F5EC" stroke="#16834A" stroke-width="1.3"/>
+      <text x="618" y="143" text-anchor="middle" font-size="10" font-weight="bold" fill="#16834A">Offline Data Layer</text>
+      <text x="618" y="158" text-anchor="middle" font-size="8.5" fill="#172B3A">Room DB + .map + DataStore</text>
+
+      <!-- Tier 4: Hardware -->
+      <rect x="30" y="184" width="700" height="36" rx="8" fill="#F4F6F8" stroke="#E2E8ED"/>
+      <text x="380" y="206" text-anchor="middle" font-size="10" font-weight="bold" fill="#425466">Android Phone Hardware &amp; OS — Camera Sensor • GPS Satellites • Flash LED • Speaker (TTS) • Vibrator • Chrome Custom Tabs</text>
+    </svg>
+    <div class="figure-caption">
+      <strong>Figure 11.1 — Modular Layered Architecture:</strong> Separating UI screens from ViewModels, AI inference, GPS/Demo logic, and Room storage makes each component easier to test, maintain, and upgrade independently.
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER 12 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 12</span>
+  <h1>Limitations &amp; Future Improvements</h1>
+  <p>Good engineers and honest student presenters always state clearly what a system can and cannot do today.</p>
+
+  <h2>12.1 Current Limitations (Honest Scope)</h2>
+  <ul>
+    <li><strong>AI detections are not 100% accurate:</strong> Because the AI judges only from pixels, shadows, dark asphalt patches, tree shades, or puddles can trigger occasional false detections, and dusty/muddy potholes might be missed.</li>
+    <li><strong>Camera quality &amp; lighting matter:</strong> Heavy rain, blurred phone vibrations, pitch-dark unlit roads, or harsh headlight glare reduce visual clarity.</li>
+    <li><strong>GPS accuracy varies:</strong> Under flyovers, thick trees, or tall buildings, GPS coordinates can drift by 5–20 metres or more; indoors GPS lock can stall.</li>
+    <li><strong>Offline map region &amp; updates:</strong> The bundled <code>nh52_corridor.map</code> covers the NH52 Ramganj Mandi–Kota zone (<code>24.50°N–25.30°N</code>, <code>75.65°E–76.15°E</code>). Users outside this zone see blank tiles unless they import a custom <code>.map</code> file via Settings. Newly constructed roads are not in old map extracts.</li>
+    <li><strong>Manual PWD confirmation needed:</strong> Any AI-detected pothole should be inspected by the user before forwarding an official complaint so citizens never submit false reports to public authorities.</li>
+    <li><strong>No background daemon when closed &amp; no auto-upload API:</strong> Proximity alerts currently run while the app is open/active (<code>MainActivity</code> lifecycle), Citizen Safety Points are local-only counters (not connected to real FASTag/fuel partners), and official PWD complaints must be submitted by the user on the external browser portal.</li>
+    <li><strong>Real-world moving vehicle validation:</strong> Proximity alert math and NH52 Demo simulation are verified via unit tests and stationary hardware tests, <strong>not</strong> validated during high-speed driving on live roads.</li>
+  </ul>
+
+  <h2>12.2 Future Possibilities <span class="badge badge-future">Planned Ideas — Not Implemented Yet</span></h2>
+  <ul>
+    <li><strong>Cloud synchronization &amp; crowdsourcing:</strong> Automatically sharing verified hazard pins anonymously across nearby drivers in the same city.</li>
+    <li><strong>Accelerometer bump verification:</strong> Using the phone’s motion sensor (accelerometer) alongside AI vision to verify whether a vehicle actually felt a physical shock.</li>
+    <li><strong>Pothole depth / width estimation:</strong> Using stereo cameras or depth sensors on newer phones to measure pothole severity automatically.</li>
+    <li><strong>Direct municipal API / state dashboard integration:</strong> If official PWD engineering APIs become publicly available, attaching encrypted report packets directly (with user consent).</li>
+    <li><strong>Expandable regional offline map packs:</strong> Built-in district download manager inside the app for other highways across India.</li>
+  </ul>
+</div>
+
+<!-- CHAPTER 13 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 13</span>
+  <h1>How to Present the Project</h1>
+  <p>Speak calmly, make eye contact with the judges, and hold the phone slightly tilted so both you and your visitors can see the screen cleanly.</p>
+
+  <h2>13.1 Quick 30-Second Introduction</h2>
+  <div class="script-box">
+    “Good morning respected judges and teachers. My project is <strong>RASTA GUARD AI – Suraksha Kavach</strong>, an offline-first Android road safety app. Using an ordinary smartphone’s camera and on-device Artificial Intelligence, it detects dangerous potholes and open sewage manholes, records their exact GPS location in an offline database, maps them without needing internet, and warns drivers ahead of time through spoken voice alerts and phone vibration.”
+  </div>
+
+  <h2>13.2 Crisp 2-Minute Explanation</h2>
+  <div class="script-box">
+    “Every year, sudden unnoticed potholes cause severe two-wheeler skids, tyre bursts, and highway accidents—and even when citizens want to report road damage, authorities lack exact photo and GPS evidence. RASTA GUARD AI solves both halves of this problem using software already packed inside an Android phone.<br/><br/>
+    First, in our <strong>AI Scanner</strong>, CameraX passes road images to a lightweight YOLO11n neural network running offline via LiteRT. Whenever it spots a pothole or sewage manhole above our confidence setting, it draws a yellow box and attaches exact GPS latitude and longitude coordinates. Tapping Save stores both the photo and GPS record locally in a Room SQLite database.<br/><br/>
+    Second, our <strong>Smart Map</strong> renders real OpenStreetMap roads completely offline using Mapsforge—so it needs zero internet or paid map keys. Using the Haversine distance formula, it calculates how far the driver is from pending potholes and warns via screen banners, Android Text-to-Speech voice, and vibration.<br/><br/>
+    Finally, citizens can review reports, copy verified GPS proof, and launch the official government CPGRAMS grievance portal right from the app. Since we cannot drive a car inside this exhibition hall, I have also included a road-aligned <strong>NH52 Demo Mode</strong> to demonstrate progressive 75 m, 50 m, 20 m, and 10 m warnings live.”
+  </div>
+
+  <h2>13.3 Complete 5-Minute Presentation Flow + Live Demo Script</h2>
+  <h3>Part 1 — Show Home Dashboard &amp; Architecture (1 Minute)</h3>
+  <div class="script-box">
+    “Here is our <strong>Home screen</strong>. Notice the clean light design showing whether GPS road monitoring is active, our alert distance (50 m), and live counts from our local Room database: Total Detected, Pending, and Repaired, along with Citizen Safety Points.”
+  </div>
+
+  <h3>Part 2 — Demonstrate AI Scanner (1.5 Minutes)</h3>
+  <div class="script-box">
+    “Now I tap <strong>Start AI Scan</strong>. In Live Camera mode, CameraX sends video frames to YOLO11n continuously—you can see the live millisecond speed at the top left, plus flashlight and pause buttons. To show clear detection on a road scene indoors, I switch to <strong>Gallery / Samples</strong> and tap <em>Asphalt Pothole</em>. Watch! Within about 150 milliseconds, YOLO11n detects two potholes, draws bright yellow bounding boxes, and shows confidence scores like 91% and 77%. And if I tap <em>Clean Highway</em>, it honestly shows zero hits—proving the AI does not fake detections! Now I tap <strong>Save</strong> to store this GPS-tagged photo into our offline SQLite database.”
+  </div>
+
+  <h3>Part 3 — Demonstrate Reports &amp; PWD Portal (1 Minute)</h3>
+  <div class="script-box">
+    “In the <strong>Reports</strong> tab, our newly saved pothole immediately appears with its thumbnail, timestamp, and GPS coordinates. We can filter All, Pending, or Repaired, tap to open full details, or mark a road repaired once fixed. In the <strong>PWD</strong> tab, citizens can copy that verified GPS evidence in one tap and launch the official portal URL (<code>https://pgportal.gov.in/</code>)—with complete transparency that external submission is user-controlled.”
+  </div>
+
+  <h3>Part 4 — Demonstrate Offline Smart Map &amp; NH52 Demo Mode (1.5 Minutes)</h3>
+  <div class="script-box">
+    “This is our <strong>Smart Map</strong>, powered by Mapsforge and OpenStreetMap. Even if I switch on Airplane Mode, all NH52 corridor roads render clearly from our 1.69 MB local map file.<br/><br/>
+    Now I tap <strong>NH52 Demo</strong> to demonstrate road alerts indoors. Notice two important things: first, the Blue simulated car sits on a real mapped curve of National Highway 52 near Ramganj Mandi, and the Red marker <code>NH52_POTHOLE_01</code> lies 260 metres ahead on that same highway. Second, demo hazards stay strictly separated in memory so they never pollute our real Reports database. Let me tap <strong>Start</strong>! Watch how the Blue vehicle follows the highway curve smoothly while Haversine distance counts down—crossing <strong>75 metres</strong>, <strong>50 metres</strong>, <strong>20 metres</strong>, and <strong>10 metres</strong>, triggering spoken voice and vibration alerts!”
+  </div>
+
+  <h3>Explaining the Technical Architecture &amp; Strong Conclusion</h3>
+  <div class="script-box">
+    “Behind these screens, our app separates responsibilities cleanly: Kotlin and Jetpack Compose handle UI, ViewModels manage state, CameraX + LiteRT YOLO11n handle computer vision, Fused Location + Haversine handle safety math, Mapsforge renders vector roads offline, and Room SQLite preserves evidence locally. To conclude: while AI should always assist rather than replace attentive driving, RASTA GUARD AI shows how affordable everyday smartphones can make Indian roads safer even without mobile internet. Thank you—I am happy to answer your questions.”
+  </div>
+</div>
+
+<!-- CHAPTER 14 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 14</span>
+  <h1>Viva Questions &amp; Answers (42 Practice Q&amp;As)</h1>
+  <p>Read these answers in your own natural words. Judges appreciate clear, honest explanations far more than memorized robotic sentences.</p>
+
+  <h2>Part A — 15 Basic Questions About the Project</h2>
+
+  <div class="qa-card">
+    <div class="qa-q">Q1. What is RASTA GUARD AI – Suraksha Kavach in one sentence?</div>
+    <div class="qa-a">It is an offline-first Android app that uses smartphone AI and GPS to detect potholes and sewage manholes, save geotagged road reports, display hazards on offline OpenStreetMap maps, and warn drivers ahead of time by voice and vibration.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q2. Why did you choose the subtitle “Suraksha Kavach”?</div>
+    <div class="qa-a">In Hindi, “Suraksha Kavach” means “Safety Shield.” It reflects the goal of creating an early warning shield on Indian roads using phones citizens already own.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q3. What two road hazards can the app’s AI currently detect?</div>
+    <div class="qa-a">According to the bundled YOLO11n model (<code>pothole2v.tflite</code>), it detects two classes: <strong>Pothole</strong> (class 0) and <strong>Sewage-Manhole</strong> (class 1).</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q4. Why did you design the app to work offline?</div>
+    <div class="qa-a">Many rural highways and outer ring roads have weak or zero mobile internet. Because our AI model, Room SQLite database, and NH52 vector map all live directly inside the phone, core scanning, mapping, and proximity alerts keep working offline.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q5. What is the difference between Home, Scanner, Smart Map, Reports, PWD, and Settings?</div>
+    <div class="qa-a">Home summarizes status and counts; Scanner detects potholes using camera or gallery images; Smart Map displays offline roads, pins, and NH52 Demo; Reports manages saved hazards; PWD copies GPS proof and opens the official complaint URL; and Settings customizes thresholds, alerts, and map files.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q6. What happens if someone tests Scanner on a smooth, undamaged highway photo?</div>
+    <div class="qa-a">On the bundled <em>Clean Highway</em> sample, the YOLO11n model detects zero hazards above threshold, proving the detections are genuine and not hardcoded fake boxes.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q7. What are Citizen Safety Points in the app?</div>
+    <div class="qa-a">Each verified pothole report saved in the offline database earns 1 local Citizen Safety Point on the Home screen. Right now it is a local prototype counter and is not connected to any commercial reward server.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q8. Does the app submit complaints directly to a secret PWD server?</div>
+    <div class="qa-a">No. To stay honest and secure, there is no invented PWD API. Instead, the PWD Portal screen formats verified GPS proof for copying or sharing and opens the official configurable portal URL (default <code>https://pgportal.gov.in/</code>) in Chrome Custom Tabs or the phone’s browser.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q9. Who is the primary user of this app?</div>
+    <div class="qa-a">Car drivers, two-wheeler riders (using voice/vibration alerts), civic volunteers documenting bad stretches, and local road safety teams.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q10. Why does the app use a Light Civic-Tech design instead of flashy dark colours?</div>
+    <div class="qa-a">Light backgrounds (<code>#F4F6F8</code>) with crisp white cards (<code>#FFFFFF</code>) and high-contrast text (<code>#172B3A</code>) are much easier to read in bright daylight inside vehicles and look trustworthy like modern navigation and public service apps.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q11. Why did you include four bundled sample images inside the Scanner?</div>
+    <div class="qa-a">When presenting indoors or without a real pothole under your desk, bundled samples let judges immediately test genuine AI inference (<code>Asphalt Pothole</code>, <code>Road Pothole</code>, <code>Gravel Patch</code>, and <code>Clean Highway</code>) on real road photographs.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q12. Does the app prevent all road accidents automatically?</div>
+    <div class="qa-a">No. It is a driver assistance tool. AI models can miss hazards in poor light and GPS can lag, so drivers must always watch the road carefully.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q13. What minimum Android version does the APK need?</div>
+    <div class="qa-a">Android 8.0 (API level 26) or higher, configured in <code>app/build.gradle.kts</code>.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q14. What does the Camera Low-Light Gain toggle in Settings do?</div>
+    <div class="qa-a">It applies a mild brightness and contrast color-matrix filter before sending dark camera frames into the AI detector so potholes remain clearer in low light.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q15. If a teacher asks “Why not just take normal WhatsApp photos of potholes?”, what is your answer?</div>
+    <div class="qa-a">Normal chat photos lack automatic AI hazard classification, confidence scores, offline searchable database tracking (Pending vs Repaired), offline highway maps, and live 50-metre spoken/haptic warnings for approaching drivers.</div>
+  </div>
+
+  <h2>Part B — 10 Artificial Intelligence &amp; Computer Vision Questions</h2>
+
+  <div class="qa-card">
+    <div class="qa-q">Q16. What is the difference between AI, Machine Learning, Deep Learning, and Computer Vision?</div>
+    <div class="qa-a">AI is the broad science of smart machines; Machine Learning means computers learning patterns from examples; Deep Learning uses multi-layered neural networks; and Computer Vision applies Deep Learning so computers can understand pictures and videos.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q17. What is YOLO11n and why was an exported <code>.tflite</code> file used?</div>
+    <div class="qa-a">YOLO (“You Only Look Once”) scans an image in one fast pass to detect objects. We use a pre-trained Ultralytics YOLO11n pothole model exported to <code>.tflite</code> (~10.06 MB) so Google’s LiteRT engine can run it fast offline on a normal phone.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q18. What size image does the AI model expect, and how is it prepared?</div>
+    <div class="qa-a">According to <code>MODEL_SETUP.md</code> and <code>YoloPotholeDetector.kt</code>, the model takes a <code>320×320</code> RGB float image scaled with grey letterbox padding (<code>RGB 114</code>) so potholes keep their real shape without distortion.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q19. What is a Bounding Box and what is Confidence Score?</div>
+    <div class="qa-a">A bounding box is the yellow rectangle marking where a hazard lies inside the photo. Confidence score (e.g., 91%) shows how strongly the AI believes those pixels match a trained pothole pattern.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q20. What does Confidence Threshold (default 35%) in Settings control?</div>
+    <div class="qa-a">Any prediction weaker than the threshold (e.g., 20%) is ignored. Raising the threshold reduces false alarms; lowering it catches fainter road cracks.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q21. What is Inference vs Training?</div>
+    <div class="qa-a">Training is the heavy teaching stage done beforehand on powerful computers using thousands of photos. Inference is what our phone does in ~150 ms—applying that already-trained model to a fresh road image.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q22. What is Non-Maximum Suppression (NMS) in <code>YoloPostProcessor.kt</code>?</div>
+    <div class="qa-a">The neural network often predicts multiple overlapping boxes around the same pothole. NMS keeps only the highest-confidence box and removes overlapping duplicates (above 45% IoU overlap).</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q23. How fast is the AI model on a real phone?</div>
+    <div class="qa-a">During physical testing on a Samsung Galaxy M35 5G, single-frame inference latency ranged around 127 ms to 195 ms (~5–7 frames per second).</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q24. How is Severity (<code>HIGH</code>, <code>MEDIUM</code>, <code>LOW</code>) calculated?</div>
+    <div class="qa-a">In <code>YoloPostProcessor.classifySeverity</code>, the app checks both the normalized area of the pothole box and the confidence score—larger or very high-confidence holes are tagged <code>HIGH</code> severity.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q25. Can AI make mistakes? Give two examples.</div>
+    <div class="qa-a">Yes—dark tree shadows or tar patches can sometimes look like a pothole (false positive), while blurry photos from bumpy rides or flooded potholes covered with brown muddy water might be missed (false negative).</div>
+  </div>
+
+  <h2>Part C — 5 Android &amp; Programming Questions</h2>
+
+  <div class="qa-card">
+    <div class="qa-q">Q26. Why is the app built with Kotlin and Jetpack Compose instead of older XML screens?</div>
+    <div class="qa-a">Kotlin prevents common null-pointer crashes, and Jetpack Compose lets UI cards and warnings update automatically whenever live GPS distance or database counts change.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q27. What is CameraX and why does it use <code>STRATEGY_KEEP_ONLY_LATEST</code>?</div>
+    <div class="qa-a">CameraX controls Android cameras consistently across different phones. Keeping only the latest camera frame stops old backlog frames from slowing down the phone while YOLO11n is busy analyzing.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q28. What is the role of a ViewModel?</div>
+    <div class="qa-a">A ViewModel acts as the middle manager for a screen—pulling data streams from database/AI/GPS, surviving configuration updates cleanly, and keeping heavy work off the main screen-drawing thread so buttons never freeze.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q29. What happens if the user denies Camera or Location permission?</div>
+    <div class="qa-a">The app never crashes. Scanner shows a clear explanation card with a <em>Grant Camera Permission</em> button while still letting the user test Gallery/Sample images; similarly, Demo Mode works even without Location permission.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q30. How are user Settings saved so they are not lost after restarting the phone?</div>
+    <div class="qa-a">Settings (like confidence threshold, alert radius, TTS toggle, demo speed, and PWD URL) are saved immediately in Android Jetpack <strong>DataStore Preferences</strong> (<code>rasta_guard_settings</code>).</div>
+  </div>
+
+  <h2>Part D — 5 GPS &amp; Map Technology Questions</h2>
+
+  <div class="qa-card">
+    <div class="qa-q">Q31. Why did you use OpenStreetMap + Mapsforge instead of Google Maps?</div>
+    <div class="qa-a">Google Maps requires internet tiles and a paid billing/API key configuration. Mapsforge renders genuine OpenStreetMap vector <code>.map</code> files completely offline on the phone for free with zero API keys.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q32. What is a Vector Map compared to a regular picture map?</div>
+    <div class="qa-a">A picture (raster) map stores coloured squares that blur when zoomed in. A vector map (<code>nh52_corridor.map</code>, 1.69 MB) stores geometric lines, road tags, and points, keeping text and road edges sharp at every zoom level.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q33. What area does the bundled offline map cover?</div>
+    <div class="qa-a">It covers <code>24.50°N–25.30°N</code>, <code>75.65°E–76.15°E</code>—the NH52 corridor from Ramganj Mandi through Morak, Dara, and Ravtha Road up to Kota, plus surrounding towns and highways.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q34. What does Fused Location Provider do?</div>
+    <div class="qa-a">It intelligently combines hardware GPS satellites with available Wi-Fi/cellular signals (<code>LocationTracker.kt</code>) to get accurate latitude and longitude fixes faster.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q35. Why must Smart Map display “© OpenStreetMap contributors”?</div>
+    <div class="qa-a">Because OpenStreetMap distributes its open vector data under the ODbL licence, which legally requires crediting OSM contributors clearly inside the application.</div>
+  </div>
+
+  <h2>Part E — 7 Database, Offline &amp; Demo-Mode Questions</h2>
+
+  <div class="qa-card">
+    <div class="qa-q">Q36. Why did you choose Room over SQLite directly?</div>
+    <div class="qa-a">Room runs on top of Android’s SQLite engine, checks SQL queries at compile time to catch errors early, and gives Kotlin <code>Flow</code> streams so Home, Map, and Reports refresh automatically after any save or delete.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q37. When a user taps Delete on a report, what actually gets removed?</div>
+    <div class="qa-a"><code>PotholeRepository.deleteReport</code> deletes both the SQLite database row (<code>pothole_reports</code>) AND the saved JPEG image file in <code>filesDir/captures/</code> so storage space is not wasted.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q38. How does the app calculate distances in NH52 Demo Mode and Live GPS?</div>
+    <div class="qa-a">Both use the <strong>Haversine formula</strong> (<code>GeoUtils.haversineDistanceMeters</code>) to compute accurate ground distance in metres over Earth’s spherical curvature.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q39. Explain Interpolation in NH52 Demo Mode simply.</div>
+    <div class="qa-a">Between any two real NH52 road coordinates, interpolation steps cleanly fraction by fraction every <code>200 ms</code> (<code>start + (end − start) × fraction</code>), moving the Blue vehicle smoothly along curved mapped lanes without jumping across fields.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q40. What are the 4 warning stages in NH52 Demo Mode?</div>
+    <div class="qa-a">Above 75 m = no warning; at ≤ 75 m = <em>Approach Alert (75 m)</em>; at ≤ 50 m = <em>Approaching Hazard Warning</em>; at ≤ 20 m = <em>Critical Proximity Warning</em>; at ≤ 10 m = <em>Final Imminent Alert (POTHOLE AHEAD • SLOW DOWN)</em>—each firing voice &amp; vibration once per approach.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q41. How do you guarantee Demo Mode never mixes fake potholes into real Reports?</div>
+    <div class="qa-a"><code>NH52_POTHOLE_01</code> exists only as a read-only constant object in <code>DemoRouteData.kt</code>. It never calls Room’s <code>DAO.insert()</code>, and turning off Demo Mode immediately stops the simulation and restores real GPS + Room pins.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q">Q42. What happens if someone steals or corrupts the <code>.map</code> file on the phone?</div>
+    <div class="qa-a"><code>OfflineMapManager</code> verifies the map file header before loading; if missing or damaged, Smart Map displays an informative error card with a <em>Retry Loading Map</em> button that safely restores <code>nh52_corridor.map</code> from the app bundle without crashing.</div>
+  </div>
+</div>
+
+<!-- CHAPTER 15 -->
+<div class="chapter-break">
+  <span class="chapter-tag">Chapter 15</span>
+  <h1>Complete Technical Glossary (38 Terms)</h1>
+  <p>A handy dictionary of every major computer science, AI, Android, and mapping term used in RASTA GUARD AI.</p>
+
+  <div class="glossary-item"><span class="glossary-term">1. AI (Artificial Intelligence):</span> Computer systems built to perform smart tasks like spotting road hazards from camera images.</div>
+  <div class="glossary-item"><span class="glossary-term">2. Android:</span> The mobile operating system created by Google that manages phone apps, sensors, camera, and permissions.</div>
+  <div class="glossary-item"><span class="glossary-term">3. API (Application Programming Interface):</span> A set of rules allowing two pieces of software (such as an app and Android’s GPS service) to talk cleanly to each other.</div>
+  <div class="glossary-item"><span class="glossary-term">4. APK (Android Package):</span> The single installable file (<code>rasta-guard-ai-debug.apk</code>) containing app code, AI model, and offline map ready to install on a phone.</div>
+  <div class="glossary-item"><span class="glossary-term">5. Bounding Box:</span> A rectangle drawn around a detected object (yellow <code>#FACC15</code> in our app) showing its position and size in an image.</div>
+  <div class="glossary-item"><span class="glossary-term">6. CameraX:</span> A Jetpack Android library that opens camera previews and feeds image frames smoothly to AI analyzers.</div>
+  <div class="glossary-item"><span class="glossary-term">7. Computer Vision:</span> A branch of AI focused on teaching computers to interpret pixels inside images and videos.</div>
+  <div class="glossary-item"><span class="glossary-term">8. Confidence Score:</span> A number (0%–100%) telling how sure the AI model is that a region matches a learned hazard class.</div>
+  <div class="glossary-item"><span class="glossary-term">9. Coordinate:</span> A pair of Latitude and Longitude numbers uniquely identifying one exact spot on Earth.</div>
+  <div class="glossary-item"><span class="glossary-term">10. Database:</span> An organized collection of structured records saved electronically for fast searching, filtering, and persistence.</div>
+  <div class="glossary-item"><span class="glossary-term">11. Dataset:</span> A large labelled collection of photographs used by engineers beforehand to train or test an AI model.</div>
+  <div class="glossary-item"><span class="glossary-term">12. Deep Learning:</span> A subfield of Machine Learning using multi-layer neural networks capable of learning complex patterns directly from images.</div>
+  <div class="glossary-item"><span class="glossary-term">13. Fused Location Provider:</span> Google Play Services tool that merges satellite GPS, Wi-Fi, and cellular signals into one accurate location stream.</div>
+  <div class="glossary-item"><span class="glossary-term">14. GPS (Global Positioning System):</span> A network of Earth-orbiting satellites that lets receivers compute their location anywhere outdoors.</div>
+  <div class="glossary-item"><span class="glossary-term">15. Haversine Distance:</span> A spherical-geometry equation that calculates true surface distance between two latitude/longitude points on round Earth.</div>
+  <div class="glossary-item"><span class="glossary-term">16. Inference:</span> Running a previously trained AI model on a new image to get predictions (as opposed to training).</div>
+  <div class="glossary-item"><span class="glossary-term">17. Interpolation:</span> Estimating smooth intermediate positions mathematically between a start coordinate and an end coordinate.</div>
+  <div class="glossary-item"><span class="glossary-term">18. Jetpack Compose:</span> Android’s modern UI toolkit where screens update automatically when state data changes.</div>
+  <div class="glossary-item"><span class="glossary-term">19. Kotlin:</span> The official, modern programming language used to write RASTA GUARD AI’s logic and screens.</div>
+  <div class="glossary-item"><span class="glossary-term">20. Latency (Inference Time):</span> The short delay, measured in milliseconds (ms), needed by the AI model to scan one image.</div>
+  <div class="glossary-item"><span class="glossary-term">21. Latitude:</span> Angular distance North or South of Earth’s Equator, written first in GPS pairs (e.g., <code>24.690897</code>).</div>
+  <div class="glossary-item"><span class="glossary-term">22. LiteRT / TFLite:</span> Google’s lightweight mobile AI runtime that executes <code>.tflite</code> neural networks offline directly on smartphones.</div>
+  <div class="glossary-item"><span class="glossary-term">23. Longitude:</span> Angular distance East or West of the Prime Meridian, written second in GPS pairs (e.g., <code>76.021206</code>).</div>
+  <div class="glossary-item"><span class="glossary-term">24. Machine Learning:</span> Teaching computers to spot patterns from data examples instead of writing fixed rules manually.</div>
+  <div class="glossary-item"><span class="glossary-term">25. Mapsforge:</span> Open-source Android library used by our app to draw offline vector <code>.map</code> files without internet.</div>
+  <div class="glossary-item"><span class="glossary-term">26. Model (<code>.tflite</code>):</span> The saved mathematical brain (<code>pothole2v.tflite</code>) containing weights learned during AI training.</div>
+  <div class="glossary-item"><span class="glossary-term">27. NMS (Non-Maximum Suppression):</span> A clean-up step that merges overlapping detection boxes around the same pothole into one winning box.</div>
+  <div class="glossary-item"><span class="glossary-term">28. Object Detection:</span> Identifying <em>what</em> objects are in an image AND predicting a bounding box around <em>where</em> each sits.</div>
+  <div class="glossary-item"><span class="glossary-term">29. Offline Map:</span> Map geometry stored directly inside phone storage (<code>nh52_corridor.map</code>) so maps render with zero internet.</div>
+  <div class="glossary-item"><span class="glossary-term">30. OpenStreetMap (OSM):</span> Free, community-edited global geographic map dataset used to build our NH52 offline map.</div>
+  <div class="glossary-item"><span class="glossary-term">31. Polyline:</span> A connected chain of line segments plotted across multiple map coordinates to show a road route.</div>
+  <div class="glossary-item"><span class="glossary-term">32. Real-time:</span> Processing camera frames continuously fast enough (~127–195 ms here) for immediate feedback while scanning.</div>
+  <div class="glossary-item"><span class="glossary-term">33. Room:</span> Android Jetpack database library built over SQLite that simplifies saving, updating, and observing offline reports.</div>
+  <div class="glossary-item"><span class="glossary-term">34. Simulation:</span> A safe, controlled virtual rehearsal (<code>NH52 Demo Mode</code>) imitating road travel using fixed highway coordinates.</div>
+  <div class="glossary-item"><span class="glossary-term">35. SQLite:</span> Lightweight, single-file relational database engine built inside Android (<code>rasta_guard_offline.db</code>).</div>
+  <div class="glossary-item"><span class="glossary-term">36. Training:</span> The offline learning phase where an AI studies thousands of labelled photos to adjust its internal math weights.</div>
+  <div class="glossary-item"><span class="glossary-term">37. Vector Map:</span> A digital map built from mathematical points, lines, and shapes that stays sharp at any zoom level.</div>
+  <div class="glossary-item"><span class="glossary-term">38. ViewModel:</span> An Android screen-manager class holding UI state safely and connecting screens cleanly to background data.</div>
+</div>
+
+<!-- CLOSING HONESTY & 1-PAGE QUICK REVISION -->
+<div class="chapter-break">
+  <span class="chapter-tag">Appendix — Confidence &amp; Revision</span>
+  <h1>Honest Answering Guide &amp; 1-Page Quick Revision</h1>
+
+  <h2>A. How to Answer If You Do Not Know Something</h2>
+  <p>
+    During a viva or science fair, judges often ask tough follow-up questions specifically to test honesty and scientific maturity. <strong>Never guess or make up numbers, accuracy claims, or features!</strong> Use these calm, honest phrases instead:
+  </p>
+  <div class="callout-teal">
+    <ul>
+      <li><strong>If asked about exact training dataset size or training accuracy of <code>pothole2v.tflite</code>:</strong><br/>
+        <em>“Sir/Ma’am, our app uses the pre-exported Ultralytics YOLO11n model (<code>tahaUgan/pothole-yolo11n</code>) documented in <code>MODEL_SETUP.md</code>. Those original training dataset scripts are outside this project folder, so I cannot claim an exact training accuracy figure—I can show you its real inference results and ~150 ms speed right here on the phone.”</em></li>
+      <li><strong>If asked whether we tested 50-metre alerts at 60 km/h on a real car:</strong><br/>
+        <em>“Sir/Ma’am, the Haversine distance math and progressive warning stages are verified by unit tests and indoors via our NH52 Demo simulation, but high-speed physical car validation on a live road has not been conducted yet.”</em></li>
+      <li><strong>If asked a completely new computer science concept you don’t remember:</strong><br/>
+        <em>“I have not verified that exact detail inside the code yet, but I would be happy to note it down and explore it.”</em> — Honest scientists earn respect immediately!</li>
+    </ul>
+  </div>
+
+  <h2>B. 1-Page Night-Before-Presentation Quick Revision Sheet</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Topic</th>
+        <th>Must-Remember Facts (Verified From Code)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>App Identity</strong></td>
+        <td>RASTA GUARD AI – Suraksha Kavach (v2.0.0) • Offline-first Road Hazard AI + Map • Light Civic-Tech UI (<code>#F4F6F8</code>, <code>#FFFFFF</code>, <code>#087F8C</code>, <code>#172B3A</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>AI Engine</strong></td>
+        <td>CameraX (<code>640×480</code>, keep-latest) + LiteRT (<code>pothole2v.tflite</code>, ~10.06 MB, <code>320×320</code>, Ultralytics YOLO11n) • Detects <code>Pothole</code> &amp; <code>Sewage-Manhole</code> • Yellow <code>#FACC15</code> boxes + NMS (<code>0.45</code>) • Default confidence <code>35%</code></td>
+      </tr>
+      <tr>
+        <td><strong>GPS &amp; Math</strong></td>
+        <td>Fused Location Provider (<code>PRIORITY_HIGH_ACCURACY</code>, 1.5s) • Coordinates = (Latitude, Longitude) • Distance = Haversine Formula (<code>Earth R = 6,371,000 m</code>) • Cooldown <code>15s</code>, hysteresis <code>15m</code></td>
+      </tr>
+      <tr>
+        <td><strong>Offline Map</strong></td>
+        <td>OpenStreetMap + Mapsforge <code>0.25.0</code> Vector Renderer • <code>nh52_corridor.map</code> (<code>1.69 MB</code>, <code>24.50°N–25.30°N</code>, <code>75.65°E–76.15°E</code>: Ramganj Mandi → Morak → Dara → Ravtha → Kota) • Attribution: <code>© OpenStreetMap contributors</code></td>
+      </tr>
+      <tr>
+        <td><strong>Database</strong></td>
+        <td>Room SQLite (<code>rasta_guard_offline.db</code>, table <code>pothole_reports</code>) + internal JPEG captures + DataStore Settings • Totally isolated from Demo Mode</td>
+      </tr>
+      <tr>
+        <td><strong>NH52 Demo</strong></td>
+        <td>14 verified OSM NH52 road vertices (~1.21 km) • Start <code>(24.689280, 76.023056)</code> • Fixed Red Pothole <code>NH52_POTHOLE_01</code> at <code>(24.690897, 76.021206)</code> (~260 m ahead) • Warnings at <code>75m → 50m → 20m → 10m</code> • Controls: Start, Pause, Resume, Reset, Speed (<code>14 m/s</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>4 Colours</strong></td>
+        <td><strong>Red</strong> = Pending/Critical • <strong>Green</strong> = Repaired • <strong>Yellow</strong> = New detection / YOLO box • <strong>Blue</strong> = Vehicle / User GPS</td>
+      </tr>
+      <tr>
+        <td><strong>PWD Portal</strong></td>
+        <td>Configurable external URL (default <code>https://pgportal.gov.in/</code>) opened in Custom Tabs; copies/shares GPS proof cleanly without fake APIs</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
