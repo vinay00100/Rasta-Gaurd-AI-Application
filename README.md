@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RASTA GUARD AI – Suraksha Kavach (v2.0.0)
 
 Offline-first Android road-safety application built with **Kotlin, Jetpack Compose, CameraX, LiteRT (YOLO11n), Room SQLite, Fused Location Provider, and Mapsforge Offline OpenStreetMap Vector Maps** covering the **NH52 corridor (Ramganj Mandi → Morak → Dara → Ravtha → Kota)**.
@@ -36,3 +37,6 @@ Offline-first Android road-safety application built with **Kotlin, Jetpack Compo
    ```
 2. Grant **Camera** and **Location** permissions.
 3. Verify offline rendering: enable Airplane Mode / disable Wi-Fi and mobile data, restart the app, open **Map**, verify NH52 corridor roads render cleanly, test zoom/pan/recenter, toggle **NH52 Demo**, tap pins, and save a sample detection from **Scanner → Gallery / Samples**.
+=======
+# Rasta-Gaurd-AI-Application
+>>>>>>> c6fd363b8be9f48cb6912a313a9eaaeceaf0a023
